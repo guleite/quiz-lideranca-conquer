@@ -133,6 +133,8 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-6%;widt
 .btn:hover{transform:translateY(-2px)}
 .btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
 .btn svg{width:22px;height:22px;flex:none}
+.vauto{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111;border:1.5px solid var(--y)}
+.vauto iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:8px 14px;border:1.5px solid var(--y);border-radius:12px;background:transparent;color:var(--y);font:600 18px/1.25 var(--ff);cursor:pointer;transition:background .2s,color .2s}
 .vbtn:hover{background:var(--y);color:#000}
 .vbtn i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#000}
@@ -574,6 +576,10 @@ function semQuebra(raiz){
 }
 function seguir(){ var g=$('#go',stage); if(g) g.addEventListener('click', avancar); }
 function botao(txt,id){ return '<button type="button" class="btn" id="'+(id||'go')+'">'+esc(txt||'Continuar')+IC.arrow+'</button>'; }
+function vauto(key){
+  var v=VIDEOS[key];
+  return '<div class="vauto"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&mute=1&loop=1&playlist='+v.id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(v.cap)+' ('+esc(v.fonte)+')" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+}
 function vbtn(key, cls){ return '<button type="button" class="vbtn'+(cls?' '+cls:'')+'" data-yt="'+key+'"><i>'+IC.play+'</i><span>'+esc(VIDEOS[key].bt)+'</span></button>'; }
 
 function ligarComuns(){
@@ -652,18 +658,19 @@ TELAS.flavio=function(){
   return '<div class="tela">'+
     '<p class="tag x">Quem está por trás da Conquer</p>'+
     '<div class="poster">'+
-      tri('flavio-augusto','Flávio Augusto da Silva','')+
+      tri('flavio-augusto','Flávio Augusto da Silva','x')+
       '<p class="quem">Flávio Augusto · Wiser Educação</p>'+
       '<h1>Começou com R$ 20 mil do cheque especial.</h1>'+
     '</div>'+
+    /* Vídeo já tocando, sem som e em loop; os controles do YouTube deixam a pessoa ligar o áudio */
+    vauto('flavio')+
     '<div class="nums">'+
       '<div><b>R$ 877 mi</b><span>venda da Wise Up, em 2013</span></div>'+
       '<div><b>500 mil+</b><span>alunos no grupo dele</span></div>'+
-      '<div><b>MLS</b><span>levou o Orlando City à elite dos EUA</span></div>'+
-      '<div><b>100%</b><span>da Conquer comprada em 2024</span></div>'+
+      '<div class="x2"><b>MLS</b><span>levou o Orlando City à elite dos EUA</span></div>'+
+      '<div class="x2"><b>100%</b><span>da Conquer comprada em 2024</span></div>'+
     '</div>'+
-    '<p class="lead x2">A Conquer é a escola de negócios do grupo dele. <b>Por trás de cada aula, a visão de quem formou times do zero.</b></p>'+
-    vbtn('flavio','x')+
+    '<p class="lead x">A Conquer é a escola de negócios do grupo dele. <b>Por trás de cada aula, a visão de quem formou times do zero.</b></p>'+
     botao('Continuar')+
   '</div>';
 };
