@@ -217,8 +217,6 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-6%;widt
 .mcard:hover .tri img{filter:none}
 .mcard b{font-size:18px;line-height:1.2}
 .mcard span{font-size:18px;line-height:1.2;color:var(--tx-3)}
-.mcard.dest b{color:var(--y)}
-.mcard.dest .tri img{filter:none}
 .mcar-nav{display:flex;align-items:center;justify-content:center;gap:12px}
 .mcar-nav span{font-size:18px;color:var(--tx-3)}
 .mcar-nav button{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--y);background:transparent;color:var(--y);cursor:pointer}
@@ -386,7 +384,7 @@ var M = {
   leo:{n:'Léo Gomes', r:'Comunicação e educação corporativa', c:'Comunicação', f:'leo-gomes',
     b:['Tem 15 anos de experiência em comunicação, artes cênicas, tecnologia aplicada e educação corporativa.','Especialista em transformar temas complexos em aprendizado simples e direto.']}
 };
-/* Ordem do carrossel: Lídia em destaque e depois a ordem da LP */
+/* Ordem do carrossel: Lídia primeiro, depois a ordem da LP (todos com o mesmo visual) */
 var MORDEM = ['lidia','paula','hugo','ana','lucas','daniel','caio','davih','maryane','adriana','roberta','guilherme','leo'];
 
 /* Vídeos públicos no YouTube (abrem numa janela só quando a pessoa toca) */
@@ -721,7 +719,7 @@ LIGAR.lidia=seguir;
 
 /* Case 4: todos os mentores, em carrossel (desliza para o lado; nada de rolar para baixo) */
 TELAS.mentores=function(){
-  var cards=MORDEM.map(function(k){ var m=M[k]; return '<button type="button" class="mcard'+(k==='lidia'?' dest':'')+'" data-m="'+k+'">'+tri(m.f,m.n,'')+'<b>'+esc(m.n)+'</b><span>'+esc(m.c)+'</span></button>'; }).join('');
+  var cards=MORDEM.map(function(k){ var m=M[k]; return '<button type="button" class="mcard" data-m="'+k+'">'+tri(m.f,m.n,'')+'<b>'+esc(m.n)+'</b><span>'+esc(m.c)+'</span></button>'; }).join('');
   return '<div class="tela">'+
     '<p class="tag x">13 mentores de referência</p>'+
     '<h1 class="h-case">Aprenda com quem <span class="y">lidera de verdade.</span></h1>'+
