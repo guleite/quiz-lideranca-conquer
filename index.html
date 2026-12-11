@@ -17,10 +17,15 @@
   Página de origem: https://cursodeliderançadf.com.br/  (textos, fotos, mentores e regras de lead tirados de lá)
 
   LAYOUT: uma coluna estreita e centralizada (até 460 px) em qualquer aparelho, com tudo centralizado.
-    No computador ela fica no meio da tela, igual ao celular.
-    Fonte mínima de 18 px em todo o quiz (pedido do cliente). Se a tela não couber, ela rola por dentro.
+    No computador ela fica no meio da tela, igual ao celular. Fonte mínima de 18 px (pedido do cliente).
+  REGRA: cada tela cabe inteira na primeira visualização, sem rolar.
+    - Textos curtos, uma ideia por tela. Mentores em carrossel (desliza para o lado); vídeos abrem em janela.
+    - Se a tela não couber, o script encaixar() compacta em até 4 níveis (classes fit1 a fit4 no body):
+      fit1 aperta espaços e fotos; fit2 esconde o que tem a classe "x"; fit3 reduz títulos e fotos;
+      fit4 esconde também a classe "x2". O texto nunca fica abaixo de 18 px.
+    - Só em telas muito baixas (celular pequeno deitado) a tela rola por dentro.
 
-  FUNIL: perguntas e cases intercalados -> nome + WhatsApp -> análise -> resultado -> WhatsApp do Alberto.
+  FUNIL: perguntas e cases intercalados -> nome + WhatsApp -> análise -> resultado (2 telas) -> WhatsApp do Alberto.
     O lead vai para a mesma planilha da LP (webhookUrl) com origem = "quiz".
     Lógica de conversão igual à da LP: cargo-alvo E desafio diferente de "Só estou conhecendo" = lead_qualificado.
 
@@ -41,7 +46,6 @@
   --y:#FFFF00;
   --bg:#000;
   --card:#0d0d0d;
-  --card-2:#141414;
   --line:#262626;
   --line-2:#333;
   --tx:#fff;
@@ -52,21 +56,31 @@
   --ff:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --col:460px;
-  --top-h:60px;
-  --gl:max(18px,env(safe-area-inset-left,0px));
-  --gr:max(18px,env(safe-area-inset-right,0px));
-  --fs:18px;          /* fonte mínima (pedido do cliente) */
+  --top-h:52px;
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--tx);font-family:var(--ff);font-size:var(--fs);line-height:1.5;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--tx);font-family:var(--ff);font-size:18px;line-height:1.4;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  /* Escalas que o encaixar() reduz quando a tela não cabe. O texto corrido nunca passa de 18 px para baixo. */
+  --g:clamp(10px,1.7vh,16px);   /* espaço entre blocos */
+  --im:1;                       /* tamanho das fotos */
+  --hs:1;                       /* tamanho dos títulos */
+  --oh:52px;                    /* altura mínima das opções */
+}
+body.fit1{--g:clamp(7px,1.1vh,11px);--im:.84}
+body.fit2{--g:clamp(7px,1.1vh,11px);--im:.84}
+body.fit3,body.fit4{--g:6px;--im:.68;--hs:.88;--oh:46px}
+body.fit2 .x,body.fit3 .x,body.fit4 .x{display:none!important}
+body.fit4 .x2{display:none!important}
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 p{margin:0}
-h1,h2,h3{margin:0;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 :focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:4px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{width:100%;max-width:var(--col);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
@@ -75,11 +89,11 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wr
 
 /* ---------- Topo ---------- */
 .topo{flex:none;position:relative;z-index:20;background:#000;border-bottom:1px solid var(--line)}
-.topo-row{display:flex;align-items:center;gap:14px;height:var(--top-h)}
-.logo{height:26px;width:auto;flex:none}
+.topo-row{display:flex;align-items:center;justify-content:center;gap:14px;height:var(--top-h)}
+.logo{height:24px;width:auto;flex:none}
 .unidade{font-family:var(--mono);font-size:18px;line-height:1;color:var(--y);white-space:nowrap}
 .prog{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
-.back{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;cursor:pointer;color:var(--tx-2);transition:border-color .2s,color .2s}
+.back{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;cursor:pointer;color:var(--tx-2);transition:border-color .2s,color .2s}
 .back:hover{border-color:var(--y);color:var(--y)}
 .back[disabled]{visibility:hidden}
 .back svg{width:18px;height:18px}
@@ -89,170 +103,150 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wr
 .prog-label b{color:var(--y);font-weight:600}
 body.com-prog .logo,body.com-prog .unidade{display:none}
 
-/* ---------- Palco ---------- */
+/* ---------- Palco: cada tela ocupa a janela inteira ---------- */
 .stage{flex:1;min-height:0;position:relative;overflow:hidden}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding-block:clamp(20px,4vh,40px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding-block:clamp(12px,2.2vh,24px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
 .screen>.wrap{flex:1 0 auto;display:flex;flex-direction:column}
-.tela{width:100%;margin-block:auto;display:grid;gap:clamp(16px,2.6vh,24px);text-align:center;justify-items:center}
+.tela{width:100%;margin-block:auto;display:grid;gap:var(--g);text-align:center;justify-items:center}
 .tela>*{width:100%;min-width:0}
 .screen.enter{animation:enter .4s cubic-bezier(.2,.7,.2,1) both}
 .screen.enter-back{animation:enterBack .4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes enterBack{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-/* Telas de case: fundo com o triângulo amarelo da marca, bem discreto */
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes enterBack{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-6%;width:min(130vw,900px);aspect-ratio:1/1;transform:translateX(-50%);background:var(--y);clip-path:polygon(0 0,100% 0,50% 100%);opacity:.06;pointer-events:none}
 
 /* Tipografia */
-.tag{font-family:var(--mono);font-size:18px;font-weight:500;letter-spacing:.02em;color:var(--tx-2);text-transform:uppercase}
+.tag{font-family:var(--mono);font-size:18px;font-weight:500;line-height:1.25;color:var(--tx-2);text-transform:uppercase}
 .tag::before{content:"[ ";color:var(--y)}
 .tag::after{content:" ]";color:var(--y)}
-.h1{font-size:clamp(30px,8.6vw,38px)}
-.h-q{font-size:clamp(25px,6.6vw,29px)}
-.h-case{font-size:clamp(28px,7.8vw,35px)}
-.lead{font-size:19px;color:var(--tx-2);line-height:1.5}
+.h1{font-size:calc(var(--hs)*clamp(26px,7.4vw,32px))}
+.h-q{font-size:calc(var(--hs)*clamp(22px,6vw,26px))}
+.h-case{font-size:calc(var(--hs)*clamp(24px,6.6vw,29px))}
+.lead{font-size:18px;color:var(--tx-2);line-height:1.42}
 .lead b{color:var(--tx)}
-.sub{font-size:18px;color:var(--tx-3);margin-top:-8px}
-.small{font-size:18px;color:var(--tx-3);line-height:1.45}
+.sub{font-size:18px;color:var(--tx-3);margin-top:calc(var(--g)*-.5)}
+.small{font-size:18px;color:var(--tx-3);line-height:1.35}
 
 /* ---------- Botões ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:12px 24px;border:0;border-radius:12px;background:var(--y);color:#000;font:700 18px/1.2 var(--ff);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s;box-shadow:0 14px 34px -16px rgba(255,255,0,.55)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:10px 22px;border:0;border-radius:12px;background:var(--y);color:#000;font:700 18px/1.2 var(--ff);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s;box-shadow:0 14px 34px -16px rgba(255,255,0,.55)}
 .btn:hover{transform:translateY(-2px)}
 .btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
 .btn svg{width:22px;height:22px;flex:none}
-.btn-ghost{background:transparent;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
-.btn-ghost:hover{background:var(--y);color:#000}
-.link{background:none;border:0;padding:6px 0;cursor:pointer;color:var(--y);font-size:18px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:8px 14px;border:1.5px solid var(--y);border-radius:12px;background:transparent;color:var(--y);font:600 18px/1.25 var(--ff);cursor:pointer;transition:background .2s,color .2s}
+.vbtn:hover{background:var(--y);color:#000}
+.vbtn i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#000}
+.vbtn:hover i{background:#000;color:var(--y)}
+.vbtn svg{width:14px;height:14px;margin-left:2px}
 
 /* ---------- Opções ---------- */
-.opts{display:grid;gap:10px}
-.opt{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:12px 52px;text-align:center;cursor:pointer;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);font-size:18px;font-weight:600;line-height:1.3;transition:border-color .18s,background .18s,transform .18s}
+.opts{display:grid;gap:calc(var(--g)*.6)}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--oh);padding:7px 46px;text-align:center;cursor:pointer;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);font-size:18px;font-weight:600;line-height:1.25;transition:border-color .18s,background .18s,transform .18s}
 .opt:hover{border-color:rgba(255,255,0,.6)}
 .opt:active{transform:scale(.99)}
-.opt .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:6px;border:1.5px solid var(--line-2);font-family:var(--mono);font-size:18px;font-weight:600;color:var(--tx-3)}
-.opt .tick{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center}
+.opt .key{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:6px;border:1.5px solid var(--line-2);font-family:var(--mono);font-size:18px;font-weight:600;color:var(--tx-3)}
+.opt .tick{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center}
 .opts.multi .tick{border-radius:6px}
-.opt .tick svg{width:15px;height:15px;opacity:0;color:#000}
+.opt .tick svg{width:14px;height:14px;opacity:0;color:#000}
 .opt[aria-pressed="true"]{border-color:var(--y);background:rgba(255,255,0,.09)}
 .opt[aria-pressed="true"] .key,.opt[aria-pressed="true"] .tick{background:var(--y);border-color:var(--y);color:#000}
 .opt[aria-pressed="true"] .tick svg{opacity:1}
 .opts.locked .opt:not([aria-pressed="true"]){opacity:.4}
-.opts.multi .opt{padding-left:20px}
-/* Eco: comentário curto depois da resposta */
-.eco{position:absolute;z-index:5;left:50%;bottom:16px;width:min(calc(var(--col) - 36px),calc(100% - 36px));padding:16px 18px;border-radius:12px;background:#111;border:1px solid var(--line-2);border-top:4px solid var(--y);box-shadow:0 18px 40px -14px rgba(0,0,0,.9);font-size:18px;font-weight:600;line-height:1.4;text-align:center;opacity:0;transform:translate(-50%,14px);transition:opacity .3s,transform .3s;pointer-events:none}
+.opts.multi .opt{padding-left:16px}
+.eco{position:absolute;z-index:5;left:50%;bottom:14px;width:min(calc(var(--col) - 32px),calc(100% - 32px));padding:14px 16px;border-radius:12px;background:#111;border:1px solid var(--line-2);border-top:4px solid var(--y);box-shadow:0 18px 40px -14px rgba(0,0,0,.9);font-size:18px;font-weight:600;line-height:1.35;text-align:center;opacity:0;transform:translate(-50%,14px);transition:opacity .3s,transform .3s;pointer-events:none}
 .eco.on{opacity:1;transform:translate(-50%,0)}
 .eco:empty{display:none}
 
 /* ---------- Abertura ---------- */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card-opt{display:grid;gap:8px;justify-items:center;align-content:center;min-height:118px;padding:14px 10px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);cursor:pointer;font-size:18px;font-weight:600;line-height:1.25;transition:border-color .18s,background .18s,transform .18s}
-.card-opt svg{width:30px;height:30px;color:var(--y)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--g)*.7)}
+.card-opt{display:grid;gap:6px;justify-items:center;align-content:center;min-height:calc(var(--oh)*1.6);padding:10px 8px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);cursor:pointer;font-size:18px;font-weight:600;line-height:1.2;transition:border-color .18s,background .18s,transform .18s}
+.card-opt svg{width:26px;height:26px;color:var(--y)}
 .card-opt:hover{border-color:var(--y);transform:translateY(-2px)}
 .card-opt[aria-pressed="true"]{border-color:var(--y);background:rgba(255,255,0,.1)}
-.selo{display:grid;justify-items:center;gap:10px;padding:16px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--card);text-align:center}
-.selo .tri{width:64px;height:64px}
-.selo p{font-size:18px;color:var(--tx-2);line-height:1.4}
+.selo{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;border:1px solid var(--line-2);border-radius:14px;background:var(--card)}
+.selo .tri{flex:none;width:calc(var(--im)*52px);height:calc(var(--im)*52px);margin:0}
+.selo p{font-size:18px;color:var(--tx-2);line-height:1.3;text-align:center}
 .selo b{color:var(--tx)}
-.fatos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-family:var(--mono);font-size:18px;color:var(--tx-2)}
+.fatos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-family:var(--mono);font-size:18px;color:var(--tx-2)}
 .fatos span::before{content:"▼ ";color:var(--y);font-size:.7em;vertical-align:2px}
 
 /* Foto em triângulo invertido, P&B, como nas artes da Conquer */
 .tri{position:relative;margin:0 auto}
 .tri img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);clip-path:polygon(0 0,100% 0,50% 100%)}
 .tri.cor img{filter:none}
-.tri.borda::before{content:"";position:absolute;inset:-10px -12px -16px;background:var(--y);clip-path:polygon(0 0,100% 0,50% 100%);z-index:-1}
+.tri.borda{isolation:isolate}
+.tri.borda::before{content:"";position:absolute;inset:-8px -10px -13px;background:var(--y);clip-path:polygon(0 0,100% 0,50% 100%);z-index:-1}
 
-/* ---------- Case Flávio (faixa amarela, estilo pôster) ---------- */
-.poster{position:relative;display:grid;gap:16px;justify-items:center;padding:24px 18px 22px;border-radius:18px;background:var(--y);color:#000;overflow:hidden}
-.poster .tri{width:min(64%,230px);aspect-ratio:1/1.05;isolation:isolate}
+/* ---------- Cases ---------- */
+/* Faixa amarela estilo pôster (Flávio) */
+.poster{display:grid;gap:calc(var(--g)*.6);justify-items:center;padding:calc(var(--g)*1.1) 14px;border-radius:16px;background:var(--y);color:#000}
+.poster .tri{width:calc(var(--im)*130px);height:calc(var(--im)*136px)}
 .poster .tri img{object-position:50% 18%}
-.poster h2{font-size:clamp(26px,7vw,31px)}
-.poster .quem{font-family:var(--mono);font-size:18px;font-weight:600;text-transform:uppercase;line-height:1.3}
-.poster p{font-size:18px;line-height:1.45}
-.linha{list-style:none;margin:0;padding:0;display:grid;gap:0;text-align:center;width:100%}
-.linha li{position:relative;display:grid;justify-items:center;gap:2px;padding:12px 0;border-top:1px solid rgba(0,0,0,.18);font-size:18px;line-height:1.35}
-.linha li:first-child{border-top:0}
-.linha b{font-family:var(--mono);font-weight:600}
-.linha.claro li{border-top-color:var(--line)}
-.linha.claro b{color:var(--y)}
-.linha.claro span{color:var(--tx-2)}
-.linha.claro li.top span{color:var(--tx);font-weight:700}
-
-/* ---------- Vídeo do YouTube (carrega só no clique) ---------- */
-.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111 center/cover no-repeat;border:1px solid var(--line-2);cursor:pointer;padding:0}
-.yt::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
-.yt .play{position:absolute;z-index:2;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:grid;place-items:center;background:var(--y);color:#000;box-shadow:0 0 0 10px rgba(255,255,0,.22);transition:transform .2s}
-.yt:hover .play{transform:scale(1.07)}
-.yt .play svg{width:26px;height:26px;margin-left:4px}
-.yt .cap{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;font-size:18px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
-.vbox{display:grid;gap:8px}
-.vcap{font-size:18px;font-weight:700;line-height:1.35}
-.fonte{font-size:18px;color:var(--tx-3)}
-
-/* ---------- Case Lídia ---------- */
-.estrela{display:grid;gap:16px;justify-items:center;padding:26px 18px 22px;border:1.5px solid var(--y);border-radius:20px;background:var(--card)}
-.estrela .tri{width:min(70%,250px);aspect-ratio:1/1;isolation:isolate}
+.poster .quem{font-family:var(--mono);font-size:18px;font-weight:600;text-transform:uppercase;line-height:1.2}
+.poster h1{font-size:calc(var(--hs)*clamp(23px,6.2vw,27px))}
+/* Números em grade 2x2 ou 3 colunas */
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;width:100%;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nums.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nums div{display:grid;gap:2px;justify-items:center;align-content:center;padding:calc(var(--g)*.7) 6px;background:#000}
+.nums b{font-size:calc(var(--hs)*26px);line-height:1.05;color:var(--y);letter-spacing:-.02em;white-space:nowrap}
+.nums span{font-size:18px;color:var(--tx-2);line-height:1.2}
+/* Lídia */
+.estrela{display:grid;gap:calc(var(--g)*.6);justify-items:center;padding:calc(var(--g)*1.2) 14px calc(var(--g)*1.1);border:1.5px solid var(--y);border-radius:18px;background:var(--card)}
+.estrela .tri{width:calc(var(--im)*150px);height:calc(var(--im)*150px)}
 .estrela .tri img{object-position:50% 20%}
-.selo-prof{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--y);color:#000;font-family:var(--mono);font-size:18px;font-weight:600;line-height:1.2;text-transform:uppercase}
-.estrela .nome{font-size:clamp(28px,7.6vw,34px);font-weight:700;line-height:1.1}
-.estrela .cargo{font-size:19px;font-weight:600;color:var(--y);margin-top:-8px}
-.num-dest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;width:100%;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.num-dest div{display:grid;gap:4px;justify-items:center;align-content:start;padding:14px 8px;background:#000}
-.num-dest b{font-size:34px;line-height:1;color:var(--y);letter-spacing:-.02em}
-.num-dest span{font-size:18px;color:var(--tx-2);line-height:1.3}
+.estrela .nome{font-size:calc(var(--hs)*26px);font-weight:700;line-height:1.1}
+.estrela .cargo{font-size:18px;font-weight:600;color:var(--y);line-height:1.2}
+/* Antes x Depois */
+.virada{display:grid;gap:calc(var(--g)*.6);width:100%}
+.vrow{display:grid;gap:2px;padding:calc(var(--g)*.7) 14px;border-radius:12px;background:var(--card);border:1px solid var(--line-2)}
+.vrow .a{font-size:18px;color:var(--tx-3);text-decoration:line-through;text-decoration-color:rgba(255,122,122,.7);line-height:1.3}
+.vrow .d{font-size:18px;font-weight:700;color:var(--tx);line-height:1.3}
+.vrow .d::before{content:"▼ ";color:var(--y);font-size:.7em;vertical-align:2px}
+/* Formato */
+.formato{list-style:none;margin:0;padding:0;display:grid;gap:4px;width:100%}
+.formato li{font-size:18px;color:var(--tx-2);line-height:1.35}
+.formato li b{color:var(--tx)}
+.formato li::before{content:"▼ ";color:var(--y);font-size:.7em;vertical-align:2px}
 
-/* ---------- Antes x Depois ---------- */
-.virada{display:grid;gap:10px;width:100%}
-.vrow{display:grid;gap:6px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line-2)}
-.vrow .a{font-size:18px;color:var(--tx-3);text-decoration:line-through;text-decoration-color:rgba(255,122,122,.7)}
-.vrow .seta{color:var(--y);font-family:var(--mono);font-size:18px;line-height:1}
-.vrow .d{font-size:19px;font-weight:700;color:var(--tx)}
-
-/* ---------- Mentores ---------- */
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-.mcard{display:grid;gap:8px;justify-items:center;align-content:start;padding:0;border:0;background:none;cursor:pointer;text-align:center}
-.mcard .tri{width:100%;max-width:150px;aspect-ratio:1/1}
+/* ---------- Mentores: carrossel ---------- */
+.mcar{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 4px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.mcar::-webkit-scrollbar{display:none}
+.mcard{scroll-snap-align:start;display:grid;gap:4px;justify-items:center;align-content:start;padding:0;border:0;background:none;cursor:pointer;text-align:center}
+.mcard .tri{width:calc(var(--im)*100%);aspect-ratio:1/1}
 .mcard .tri img{transition:filter .3s}
 .mcard:hover .tri img{filter:none}
-.mcard b{font-size:18px;line-height:1.25}
-.mcard span{font-size:18px;line-height:1.3;color:var(--tx-3)}
-.mcard em{font-style:normal;font-family:var(--mono);font-size:18px;color:var(--y)}
-.mdest{display:grid;gap:12px;justify-items:center;padding:20px 16px;border:1.5px solid var(--y);border-radius:18px;background:var(--card);cursor:pointer;width:100%;text-align:center}
-.mdest .tri{width:min(56%,200px);aspect-ratio:1/1}
-.mdest b{font-size:24px;line-height:1.15}
-.mdest span{font-size:18px;color:var(--y);font-weight:600}
-.mdest p{font-size:18px;color:var(--tx-2);line-height:1.45}
-.faixa-num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%}
-.faixa-num div{display:grid;gap:2px;padding:14px 8px;background:#000}
-.faixa-num b{font-size:32px;line-height:1.05;color:var(--y)}
-.faixa-num span{font-size:18px;color:var(--tx-2);line-height:1.3}
-.formato{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
-.formato li{display:grid;gap:2px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line-2)}
-.formato b{font-size:19px}
-.formato span{font-size:18px;color:var(--tx-2);line-height:1.4}
+.mcard b{font-size:18px;line-height:1.2}
+.mcard span{font-size:18px;line-height:1.2;color:var(--tx-3)}
+.mcard.dest b{color:var(--y)}
+.mcard.dest .tri img{filter:none}
+.mcar-nav{display:flex;align-items:center;justify-content:center;gap:12px}
+.mcar-nav span{font-size:18px;color:var(--tx-3)}
+.mcar-nav button{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--y);background:transparent;color:var(--y);cursor:pointer}
+.mcar-nav button:hover{background:var(--y);color:#000}
+.mcar-nav svg{width:18px;height:18px}
 
 /* ---------- Formulário ---------- */
-.form{display:grid;gap:16px;width:100%}
-.field{display:grid;gap:8px;text-align:center}
+.form{display:grid;gap:var(--g);width:100%}
+.field{display:grid;gap:6px;text-align:center}
 .field label{font-size:18px;font-weight:600}
-.inp{width:100%;min-height:60px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-2);background:#0b0b0b;color:var(--tx);font:600 19px var(--ff);text-align:center;transition:border-color .2s}
+.inp{width:100%;min-height:54px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-2);background:#0b0b0b;color:var(--tx);font:600 19px var(--ff);text-align:center;transition:border-color .2s}
 .inp::placeholder{color:#6f6f6f;font-weight:500}
 .inp:focus{outline:none;border-color:var(--y);box-shadow:0 0 0 3px rgba(255,255,0,.16)}
 .inp[aria-invalid="true"]{border-color:var(--err)}
 .err{font-size:18px;color:var(--err);font-weight:600}
-.priv{font-size:18px;color:var(--tx-3);line-height:1.45}
+.priv{font-size:18px;color:var(--tx-3);line-height:1.35}
 
 /* ---------- Análise ---------- */
-.ring{position:relative;width:132px;height:132px}
+.ring{position:relative;width:calc(var(--im)*120px);height:calc(var(--im)*120px);margin:0 auto}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:8}
 .ring .r-bg{stroke:var(--line)}
 .ring .r-fg{stroke:var(--y);stroke-linecap:round;stroke-dasharray:364.4;stroke-dashoffset:364.4;transition:stroke-dashoffset .3s linear}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:30px;font-weight:600}
-.checks{list-style:none;margin:0 auto;padding:0;display:grid;gap:12px;text-align:center;width:100%}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:28px;font-weight:600}
+.checks{list-style:none;margin:0 auto;padding:0;display:grid;gap:10px;text-align:center;width:100%}
 .checks li{display:flex;justify-content:center;gap:10px;align-items:center;font-size:18px;color:#666;transition:color .3s}
-.checks li i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;transition:all .3s}
-.checks li i svg{width:13px;height:13px;opacity:0;color:#000}
+.checks li i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;transition:all .3s}
+.checks li i svg{width:12px;height:12px;opacity:0;color:#000}
 .checks li.doing,.checks li.done{color:var(--tx)}
 .checks li.doing i{border-color:var(--y);border-top-color:transparent;animation:spin .8s linear infinite}
 .checks li.done i{background:var(--y);border-color:var(--y)}
@@ -260,52 +254,58 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-6%;widt
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- Resultado ---------- */
-.perfil{display:grid;gap:10px;justify-items:center;padding:22px 18px;border-radius:18px;background:var(--y);color:#000}
+.perfil{display:grid;gap:4px;justify-items:center;padding:calc(var(--g)*1.1) 16px;border-radius:16px;background:var(--y);color:#000}
 .perfil .tag{color:#000}
 .perfil .tag::before,.perfil .tag::after{color:#000}
-.perfil h2{font-size:clamp(28px,7.6vw,34px)}
-.perfil p{font-size:18px;line-height:1.45}
-.eixos{display:grid;gap:14px;width:100%;padding:18px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line-2)}
-.eixo{display:grid;gap:6px}
-.eixo-top{display:grid;justify-items:center;gap:2px;text-align:center}
-.eixo-top b{font-size:18px;line-height:1.3}
-.eixo-top span{flex:none;font-family:var(--mono);font-size:18px;font-weight:600}
+.perfil h2{font-size:calc(var(--hs)*clamp(26px,7vw,30px))}
+.perfil p{font-size:18px;line-height:1.35}
+.eixos{display:grid;gap:calc(var(--g)*.8);width:100%;padding:calc(var(--g)*1.1) 14px;border-radius:16px;background:var(--card);border:1px solid var(--line-2)}
+.eixo{display:grid;gap:4px}
+.eixo b{font-size:18px;line-height:1.2}
+.eixo-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.eixo-bar span{font-family:var(--mono);font-size:18px;font-weight:600;line-height:1}
 .eixo .trk{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .eixo .trk i{display:block;height:100%;width:0;border-radius:5px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 .eixo.n0 span{color:var(--ok)} .eixo.n0 .trk i{background:var(--ok)}
 .eixo.n1 span{color:#E8C547} .eixo.n1 .trk i{background:#E8C547}
 .eixo.n2 span{color:var(--y)} .eixo.n2 .trk i{background:var(--y)}
-.eixo.pri{padding:12px;margin:-4px -6px;border-radius:12px;background:rgba(255,255,0,.08);box-shadow:inset 0 0 0 1.5px var(--y)}
-.achados{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
-.achados li{padding:14px 16px;border-top:4px solid var(--y);border-radius:12px;background:rgba(255,255,0,.07);font-size:18px;line-height:1.45;text-align:center}
-.rostos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.rosto{display:grid;gap:6px;justify-items:center;width:128px;padding:0;border:0;background:none;cursor:pointer}
-.rosto .tri{width:104px;height:104px}
-.rosto b{font-size:18px;line-height:1.2}
-.h-sec{font-size:22px}
+.eixo.pri b{color:var(--y)}
+.achados{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--g)*.6);width:100%}
+.achados li{padding:calc(var(--g)*.8) 14px;border-top:4px solid var(--y);border-radius:12px;background:rgba(255,255,0,.07);font-size:18px;line-height:1.35;text-align:center}
+.rostos{display:flex;justify-content:center;gap:8px}
+.rosto{flex:1 1 0;min-width:0;display:grid;gap:4px;justify-items:center;padding:0;border:0;background:none;cursor:pointer}
+.rosto .tri{width:calc(var(--im)*88px);height:calc(var(--im)*88px)}
+.rosto b{font-size:18px;line-height:1.15}
+.h-sec{font-size:calc(var(--hs)*22px)}
 
 /* Última tela */
 .zap{background:#25D366;color:#03200c;box-shadow:0 14px 34px -16px rgba(37,211,102,.6)}
-.alberto{display:grid;gap:12px;justify-items:center;padding:22px 18px;border-radius:18px;border:1.5px solid var(--y);background:var(--card)}
-.alberto .ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--y);color:#000}
-.alberto .ic svg{width:32px;height:32px}
-.msg{width:100%;padding:16px;border-radius:14px;background:#0b141a;border:1px solid #1f2c33;text-align:center;font-size:18px;line-height:1.45;color:#e9edef;white-space:pre-line}
-.endereco{font-size:18px;color:var(--tx-3);line-height:1.45}
+.msgbox{width:100%;text-align:center}
+.msgbox summary{cursor:pointer;font-size:18px;color:var(--y);font-weight:600;list-style:none}
+.msgbox summary::-webkit-details-marker{display:none}
+.msg{margin-top:8px;padding:14px;border-radius:14px;background:#0b141a;border:1px solid #1f2c33;font-size:18px;line-height:1.4;color:#e9edef;white-space:pre-line}
+.endereco{font-size:18px;color:var(--tx-3);line-height:1.35}
 
-/* ---------- Diálogo do mentor ---------- */
-dialog.bio{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line-2);border-top:4px solid var(--y);border-radius:20px;background:#0f0f0f;color:var(--tx);overflow:auto}
-dialog.bio::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}
-.bio-in{position:relative;display:grid;gap:12px;justify-items:center;padding:28px 22px 24px;text-align:center}
-.bio-in .tri{width:150px;height:150px}
-.bio-in h2{font-size:26px}
-.bio-in .r{font-size:18px;font-weight:600;color:var(--y);line-height:1.4}
-.bio-in p{font-size:18px;color:var(--tx-2);line-height:1.5}
-.bio-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;cursor:pointer;color:var(--tx)}
-.bio-x:hover{border-color:var(--y);color:var(--y)}
-.bio-x svg{width:18px;height:18px}
+/* ---------- Diálogos (mentor e vídeo) ---------- */
+dialog.dlg{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line-2);border-top:4px solid var(--y);border-radius:20px;background:#0f0f0f;color:var(--tx);overflow:auto}
+dialog.dlg::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(4px)}
+.bio-in{position:relative;display:grid;gap:10px;justify-items:center;padding:26px 20px 22px;text-align:center}
+.bio-in .tri{width:130px;height:130px}
+.bio-in h2{font-size:24px}
+.bio-in .r{font-size:18px;font-weight:600;color:var(--y);line-height:1.35}
+.bio-in p{font-size:18px;color:var(--tx-2);line-height:1.45}
+.dlg-x{position:absolute;top:10px;right:10px;z-index:4;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-2);background:#0f0f0f;cursor:pointer;color:var(--tx)}
+.dlg-x:hover{border-color:var(--y);color:var(--y)}
+.dlg-x svg{width:18px;height:18px}
+.vid-in{position:relative;display:grid;gap:12px;padding:64px 14px 16px;text-align:center}
+.vid-in .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid-in iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-in b{font-size:18px;line-height:1.3}
+.vid-in p{font-size:18px;color:var(--tx-3)}
+.vid-in a{color:var(--y);font-size:18px;font-weight:600}
 
 @media (max-width:360px){
-  .opt{padding-left:46px;padding-right:46px}
+  .opt{padding-left:40px;padding-right:40px}
   .unidade{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -317,7 +317,7 @@ dialog.bio::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}
 
 <header class="topo">
   <div class="wrap topo-row">
-    <img class="logo" src="img/logo-conquer.svg" alt="Conquer Business School" width="87" height="26">
+    <img class="logo" src="img/logo-conquer.svg" alt="Conquer Business School" width="80" height="24">
     <span class="unidade">Brasília · Sudoeste</span>
     <div class="prog" id="prog" hidden>
       <button class="back" id="back" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -329,9 +329,8 @@ dialog.bio::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}
 
 <main class="stage" id="stage" aria-live="polite"></main>
 
-<dialog class="bio" id="bio" aria-labelledby="bioNome">
-  <div class="bio-in" id="bioIn"></div>
-</dialog>
+<dialog class="dlg" id="bio" aria-labelledby="bioNome"><div class="bio-in" id="bioIn"></div></dialog>
+<dialog class="dlg" id="vid" aria-labelledby="vidCap"><div class="vid-in" id="vidIn"></div></dialog>
 
 <script>
 (function(){
@@ -346,7 +345,6 @@ var CONFIG = {
 };
 var TESTE = /[?&]teste=1\b/.test(location.search);
 
-/* GTM e Pixel (não carregam no modo teste) */
 window.dataLayer = window.dataLayer || [];
 if(!TESTE && CONFIG.gtmId){
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',CONFIG.gtmId);
@@ -356,54 +354,52 @@ if(!TESTE && CONFIG.metaPixelId){
   fbq('init', CONFIG.metaPixelId); fbq('track','PageView');
 }
 
-/* UTMs e IDs de clique */
 var ORIGEM = {};
 try{ var qs=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){ if(qs.get(k)) ORIGEM[k]=qs.get(k); }); }catch(e){}
 
 /* ======================= MENTORES (fotos, cargos e bios da LP) ======================= */
 var M = {
-  lidia:{n:'Lídia Abdalla', r:'CEO do Grupo Sabin', c:'CEO · Grupo Sabin', f:'lidia-abdalla',
+  lidia:{n:'Lídia Abdalla', r:'CEO do Grupo Sabin', c:'CEO · Sabin', f:'lidia-abdalla',
     b:['Farmacêutica-bioquímica, entrou no Grupo Sabin como trainee em 1999. Passou pela coordenação, pela gerência e pela superintendência técnica até assumir, em 2014, como a primeira CEO profissional do grupo.','Sob sua liderança, o Sabin quintuplicou o faturamento e expandiu sua atuação pelo país. É mestre em Ciências da Saúde pela UnB, com MBA pela Fundação Dom Cabral.']},
   paula:{n:'Paula Santana', r:'CEO · GPS Brasília', c:'CEO · GPS Brasília', f:'paula-santana',
     b:['CEO e cofundadora do Grupo de Comunicação GPS|Brasília, criado em 2011 na capital e que depois ganhou edição também em São Paulo.','Na Conquer, traz a visão de quem ajudou a construir uma marca de comunicação desde a fundação e lidera equipes no dia a dia.']},
   hugo:{n:'Hugo Giallanza', r:'CEO do Loor · Presidente da Brasil Startups', c:'CEO · Loor', f:'hugo-giallanza',
     b:['CEO do Loor, o maior ecossistema de ativos alternativos do Brasil, e presidente da Brasil Startups. Empreendedor desde os 19 anos, é formado em Administração de Empresas e especialista em validação de novos modelos de negócio.','Atuou com tecnologia da informação na Dell e na IBM, atendendo clientes do governo federal, estadual e municipal. Em 2014, foi reconhecido como um dos 10 empreendedores que mais contribuíram com o ecossistema de startups no Brasil.','Foi conselheiro do SENAC-DF (2014–2016) e membro do Núcleo de Inovação da FIBRA-DF, representando o SINFOR-DF. Já captou mais de R$ 10 milhões em projetos de fomento à cultura empreendedora no país.']},
-  ana:{n:'Ana Lígia Bacca', r:'Gerente de Knowledge & Training · Grupo Stefanini', c:'Grupo Stefanini', f:'ana-ligia-bacca',
+  ana:{n:'Ana Lígia Bacca', r:'Gerente de Knowledge & Training · Grupo Stefanini', c:'Stefanini', f:'ana-ligia-bacca',
     b:['Gerente de Knowledge & Training no Grupo Stefanini, consultoria global presente em mais de 40 países, com mais de 30 mil colaboradores e clientes de grande porte em bancos, indústria, varejo, telecom e setor público.','São mais de 15 anos conectando negócio e gente, com experiência em Talent Acquisition, Desenvolvimento Organizacional, Cultura, Engajamento, HRBP e M&A.','Na Conquer, leva para a sala de aula o que realmente acontece dentro das empresas.']},
   lucas:{n:'Lucas Marques', r:'CEO · Toric Consultoria', c:'CEO · Toric', f:'lucas-marques',
     b:['CEO da Toric, consultoria especializada em transformação organizacional e evolução da maturidade empresarial. Engenheiro mecânico com MBA, foi executivo na JBS e na Teuto/Pfizer e CEO do Grupo Bali Participações.','Hoje é conselheiro de empresas familiares do middle market, coordena o Capítulo Brasília do IBGC e leciona no IBMEC, no Na Prática e na Conquer.']},
-  daniel:{n:'Daniel Bryer', r:'B2HR Consultoria', c:'B2HR Consultoria', f:'daniel-bryer',
+  daniel:{n:'Daniel Bryer', r:'B2HR Consultoria', c:'B2HR', f:'daniel-bryer',
     b:['Atua na B2HR, consultoria especializada em gestão de pessoas, apoiando empresas em temas de pessoas, liderança e desenvolvimento de equipes.','Na Conquer, leva para a sala de aula a prática de quem lida todos os dias com os desafios de gente dentro das organizações.']},
-  caio:{n:'Caio Vivan', r:'Sócio e Diretor Comercial · Enkrateia', c:'Diretor · Enkrateia', f:'caio-vivan',
+  caio:{n:'Caio Vivan', r:'Sócio e Diretor Comercial · Enkrateia', c:'Enkrateia', f:'caio-vivan',
     b:['Sócio e Diretor Comercial da Enkrateia. Há mais de 10 anos trabalha com vendas e encantamento de clientes e vive no dia a dia o que ensina.','MBA em Gestão Comercial pela USP e Master Practitioner em Programação Neurolinguística (PNL) pela SIPNL. Atua também como conselheiro estratégico empresarial.']},
   davih:{n:'Davih Nakamura', r:'Head de Consultoria · Stoic Capital', c:'Stoic Capital', f:'davih-nakamura',
     b:['Head de Consultoria da Stoic Capital, onde liderou mais de 50 projetos de valuation, viabilidade econômico-financeira, diagnóstico financeiro e fairness opinion.','Com uma abordagem estratégica e voltada para resultados, entrega soluções que geram valor real para os clientes. Também atuou na Falconi, em projetos públicos e privados.']},
   maryane:{n:'Maryane Scherer', r:'Líder do Grupo Vezta · Multifranqueada em beleza e educação', c:'Grupo Vezta', f:'maryane-scherer',
     b:['PhD em gestão de saúde, atua em consultoria e é investidora multifranqueada nas áreas de beleza e educação.','Lidera o Grupo Vezta, reconhecido pela alta performance e por resultados consistentes em suas franquias. Atua com gestão do tempo, produtividade e performance feminina.','Na Conquer, inspira os alunos a assumirem o controle do próprio tempo, tomarem decisões melhores e transformarem produtividade em impacto financeiro real.']},
-  adriana:{n:'Adriana Soares', r:'Multifranqueada L’Occitane · Franqueadora Dog do Bartô', c:'Grupo SS Franquias', f:'adriana-soares',
+  adriana:{n:'Adriana Soares', r:'Multifranqueada L’Occitane · Franqueadora Dog do Bartô', c:'SS Franquias', f:'adriana-soares',
     b:['Sócia-diretora do Grupo SS Franquias, é multifranqueada L’Occitane e franqueadora da rede Dog do Bartô.','À frente de várias unidades, lida diariamente com metas, equipes e expansão, e leva essa vivência prática para a sala de aula da Conquer.']},
   roberta:{n:'Roberta Alvarez', r:'Conselheira consultiva · Coordenadora do Capítulo Brasília do IBGC', c:'IBGC Brasília', f:'roberta-alvarez',
     b:['Conselheira consultiva e coordenadora do Capítulo Brasília do IBGC, com trajetória em governança corporativa, liderança e gestão estratégica de pessoas. É diretora de Gestão de Pessoas da Fundação Projeto Pescar.','Começou como secretária executiva no varejo e, cinco anos depois, assumiu a Diretoria de RH de uma multinacional no México. Acredita que liderar é, acima de tudo, servir.']},
-  guilherme:{n:'Guilherme Figueiredo', r:'Empreendedor, investidor e conselheiro', c:'Investidor e conselheiro', f:'guilherme-figueiredo',
+  guilherme:{n:'Guilherme Figueiredo', r:'Empreendedor, investidor e conselheiro', c:'Investidor', f:'guilherme-figueiredo',
     b:['Empreendedor, investidor e conselheiro, atua nas três frentes com foco em resultados.','Domina a arte de estruturar negócios, tomar decisões e transformar cenários complexos em caminhos claros de crescimento.']},
   leo:{n:'Léo Gomes', r:'Comunicação e educação corporativa', c:'Comunicação', f:'leo-gomes',
     b:['Tem 15 anos de experiência em comunicação, artes cênicas, tecnologia aplicada e educação corporativa.','Especialista em transformar temas complexos em aprendizado simples e direto.']}
 };
-/* Ordem de exibição (a da LP) */
-var MORDEM = ['paula','hugo','ana','lucas','daniel','caio','davih','maryane','adriana','roberta','guilherme','leo'];
+/* Ordem do carrossel: Lídia em destaque e depois a ordem da LP */
+var MORDEM = ['lidia','paula','hugo','ana','lucas','daniel','caio','davih','maryane','adriana','roberta','guilherme','leo'];
 
-/* Vídeos públicos no YouTube (carregam só quando a pessoa toca) */
+/* Vídeos públicos no YouTube (abrem numa janela só quando a pessoa toca) */
 var VIDEOS = {
-  flavio:{id:'d6O_gyGVPak', cap:'Flávio Augusto: como construir times de alta performance', fonte:'Canal O Conselho, de Flávio Augusto, no YouTube'},
-  lidia:{id:'gVxfNwJ3s2A', cap:'Lídia Abdalla: a carreira de uma presidente, de trainee a CEO', fonte:'Entrevista no YouTube (Fórum Inovação Saúde)'}
+  flavio:{id:'d6O_gyGVPak', bt:'Assista: Flávio sobre times de alta performance', cap:'Flávio Augusto: como construir times de alta performance', fonte:'Canal O Conselho, de Flávio Augusto'},
+  lidia:{id:'gVxfNwJ3s2A', bt:'Assista: Lídia conta a carreira dela', cap:'Lídia Abdalla: a carreira de uma presidente, de trainee a CEO', fonte:'Entrevista no Fórum Inovação Saúde'}
 };
 
 /* ======================= AS 3 HABILIDADES DO PROGRAMA ======================= */
-/* P = Liderança e Gestão de Pessoas · C = Soft Skills para Resultados · G = Gestão de Negócios */
 var EIXOS = {
-  P:{n:'Liderança e Gestão de Pessoas', d:'Forme e lidere equipes de alta performance.', foco:'liderar pessoas, dar feedback e delegar', mentores:['lidia','ana','daniel','roberta']},
-  C:{n:'Soft Skills para Resultados', d:'Acelere seus resultados em um mundo ágil e conectado.', foco:'comunicar com clareza, influenciar e manter a calma sob pressão', mentores:['lidia','leo','caio','maryane']},
-  G:{n:'Gestão de Negócios', d:'Estratégias que potencializam o negócio e a sua visão de gestor.', foco:'decidir com critério e ter visão e postura de gestor', mentores:['lidia','lucas','davih','guilherme']}
+  P:{n:'Liderança e Gestão de Pessoas', foco:'liderar pessoas, dar feedback e delegar', mentores:['lidia','ana','daniel','roberta']},
+  C:{n:'Soft Skills para Resultados', foco:'comunicar com clareza, influenciar e manter a calma sob pressão', mentores:['lidia','leo','caio','maryane']},
+  G:{n:'Gestão de Negócios', foco:'decidir com critério e ter visão e postura de gestor', mentores:['lidia','lucas','davih','guilherme']}
 };
 
 /* ======================= PERGUNTAS ======================= */
@@ -411,7 +407,7 @@ var P = {
   momento:{t:'Qual é o seu momento hoje?', opts:[
     {l:'Acabei de virar gestor(a)', s:'Acabou de virar gestor(a)', k:'novo', ic:'up'},
     {l:'Já lidero e quero evoluir', s:'Já lidera e quer evoluir', k:'lider', ic:'team'},
-    {l:'Sou referência técnica e quero liderar', s:'Referência técnica que quer liderar', k:'tecnico', ic:'star'},
+    {l:'Sou técnico(a) e quero liderar', s:'Referência técnica que quer liderar', k:'tecnico', ic:'star'},
     {l:'Tenho o meu próprio negócio', s:'Tem o próprio negócio', k:'empresario', ic:'brief'}]},
   cargo:{t:'Qual é o seu cargo atual?', opts:[
     {l:'Diretor(a) / Head', v:'diretor', alvo:1},
@@ -422,32 +418,32 @@ var P = {
     {l:'Empresário(a) / Sócio(a)', v:'empresario'},
     {l:'Estudante / Outro', v:'outro'}]},
   time:{t:'Quantas pessoas respondem a você hoje?', opts:[
-    {l:'Nenhuma, ainda', s:'Nenhuma ainda', eco:'Tudo bem. Liderança se aprende antes do cargo, e isso conta a seu favor na hora da promoção.'},
+    {l:'Nenhuma, ainda', s:'Nenhuma ainda', eco:'Tudo bem. Liderança se aprende antes do cargo, e isso conta a seu favor na promoção.'},
     {l:'De 1 a 5 pessoas', s:'1 a 5'},
     {l:'De 6 a 15 pessoas', s:'6 a 15'},
     {l:'Mais de 15 pessoas', s:'Mais de 15'}]},
   situacoes:{t:'Quais destas situações você já viveu?', sub:'Marque todas que se aplicam.', multi:true, nenhum:6, opts:[
-    {l:'Ontem colega, hoje chefe: cobrar quem dividia a mesa comigo', s:'cobrar ex-colegas', w:{P:2}},
-    {l:'Eu explico e o time entende outra coisa', s:'ser mal entendido(a) pelo time', w:{C:2}},
+    {l:'Ontem colega, hoje chefe', s:'cobrar ex-colegas', w:{P:2}},
+    {l:'Explico e o time entende outra coisa', s:'ser mal entendido(a) pelo time', w:{C:2}},
     {l:'Decisões difíceis tiram o meu sono', s:'decisões difíceis', w:{G:2,C:1}},
-    {l:'Ainda faço o trabalho do time, porque é mais rápido', s:'fazer o trabalho do time', w:{P:2}},
-    {l:'Pressão de cima e cobrança de baixo ao mesmo tempo', s:'o fogo cruzado entre diretoria e time', w:{C:2}},
-    {l:'Quero liderar, mas ainda não me veem assim', s:'ainda não ser visto(a) como líder', w:{G:2}},
+    {l:'Ainda faço o trabalho do time', s:'fazer o trabalho do time', w:{P:2}},
+    {l:'Pressão de cima, cobrança de baixo', s:'o fogo cruzado entre diretoria e time', w:{C:2}},
+    {l:'Quero liderar, mas não me veem assim', s:'ainda não ser visto(a) como líder', w:{G:2}},
     {l:'Nenhuma delas', s:'nenhuma'}]},
-  erro:{t:'Alguém entregou um trabalho abaixo do esperado. Qual é a sua reação mais comum?', opts:[
+  erro:{t:'Alguém entregou um trabalho abaixo do esperado. Qual é a sua reação?', opts:[
     {l:'Refaço eu mesmo(a). É mais rápido.', s:'Refaz o trabalho', w:{P:3}, eco:'É assim que o líder vira gargalo: o trabalho sai, mas o time não cresce.'},
-    {l:'Deixo passar para não criar clima ruim.', s:'Deixa passar', w:{P:3,C:1}, eco:'Evitar a conversa difícil hoje costuma custar uma conversa bem mais difícil amanhã.'},
-    {l:'Falo na hora, mas a conversa costuma azedar.', s:'Fala, mas a conversa azeda', w:{P:2,C:2}},
-    {l:'Dou um feedback direto e combino o próximo passo.', s:'Feedback direto e próximo passo', w:{}}]},
-  decisao:{t:'Duas urgências chegam ao mesmo tempo, com o time olhando para você. O que acontece?', opts:[
+    {l:'Deixo passar para não criar clima ruim.', s:'Deixa passar', w:{P:3,C:1}, eco:'Evitar a conversa difícil hoje costuma custar uma conversa mais difícil amanhã.'},
+    {l:'Falo na hora, mas a conversa azeda.', s:'Fala, mas a conversa azeda', w:{P:2,C:2}},
+    {l:'Dou feedback direto e combino o próximo passo.', s:'Feedback direto e próximo passo', w:{}}]},
+  decisao:{t:'Duas urgências ao mesmo tempo, com o time olhando para você. O que acontece?', opts:[
     {l:'Travo e espero alguém de cima decidir.', s:'Espera alguém decidir', w:{G:3,C:1}},
     {l:'Resolvo as duas sozinho(a), nem que vire a noite.', s:'Resolve tudo sozinho(a)', w:{P:2,G:1}, eco:'Dar conta de tudo sozinho(a) parece força. Para o time, é falta de espaço para crescer.'},
     {l:'Decido no impulso e depois me arrependo.', s:'Decide no impulso', w:{G:2,C:2}},
-    {l:'Priorizo por critério e explico o porquê ao time.', s:'Prioriza por critério', w:{}}]},
+    {l:'Priorizo por critério e explico o porquê.', s:'Prioriza por critério', w:{}}]},
   diretoria:{t:'Quando você leva uma ideia para a diretoria ou para um cliente…', opts:[
-    {l:'Fico nervoso(a) e não consigo defender bem.', s:'Fica nervoso(a)', w:{C:3}},
+    {l:'Fico nervoso(a) e não consigo defender.', s:'Fica nervoso(a)', w:{C:3}},
     {l:'Explico bem, mas a ideia não convence.', s:'Explica, mas não convence', w:{C:2,G:1}},
-    {l:'Evito levar. Prefiro que outra pessoa apresente.', s:'Evita apresentar', w:{C:2,G:2}, eco:'Competência técnica você já provou. Quem apresenta a ideia é quem fica com a fama de líder.'},
+    {l:'Evito. Prefiro que outra pessoa apresente.', s:'Evita apresentar', w:{C:2,G:2}, eco:'Competência técnica você já provou. Quem apresenta a ideia fica com a fama de líder.'},
     {l:'Costumo convencer e a ideia vira ação.', s:'Convence e vira ação', w:{}}]},
   incendio:{t:'Quanto da sua semana vai para apagar incêndio?', opts:[
     {l:'Quase toda. Planejar virou luxo.', s:'Quase toda', w:{G:2,C:2}},
@@ -458,7 +454,7 @@ var P = {
     {l:'Assumindo a minha primeira liderança', s:'assumir a primeira liderança'},
     {l:'Reconhecido(a) como líder pelo time e pela diretoria', s:'ser reconhecido(a) como líder pelo time e pela diretoria'},
     {l:'Liderando uma área ou um time maior', s:'liderar uma área ou um time maior'},
-    {l:'Com o meu negócio crescendo, apoiado em um time forte', s:'fazer o negócio crescer com um time forte'}]},
+    {l:'Com o meu negócio crescendo, com um time forte', s:'fazer o negócio crescer com um time forte'}]},
   /* Mesmas opções e valores da LP (vão para a planilha e para a lógica de conversão) */
   desafio:{t:'Se pudesse resolver um desafio agora, qual seria?', opts:[
     {l:'Liderar pessoas (deixei de ser colega e virei chefe)', v:'liderar', w:{P:2}},
@@ -475,9 +471,8 @@ var P = {
     {l:'Só estou pesquisando', s:'Só pesquisando'}]}
 };
 var QORDER = ['momento','cargo','time','situacoes','erro','decisao','diretoria','incendio','meta','desafio','prontidao'];
-var FLOW = ['intro','cargo','time','flavio','situacoes','erro','virada','decisao','diretoria','lidia','incendio','meta','mentores','desafio','formato','prontidao','contato','analise','resultado','whats'];
+var FLOW = ['intro','cargo','time','flavio','situacoes','erro','virada','decisao','diretoria','lidia','incendio','meta','mentores','desafio','formato','prontidao','contato','analise','resultado','plano','whats'];
 var CASES = ['flavio','virada','lidia','mentores','formato'];
-/* Máximo possível por eixo (para a escala de 0 a 100) */
 var MAXE = {P:2+2+3+2+2, C:2+2+1+2+2+2+3+2, G:2+2+3+2+2+2};
 
 /* ======================= ESTADO ======================= */
@@ -489,6 +484,8 @@ var lock = false;
 var IC = {
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   up:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 25h6v-6h6v-6h6V7h4"/><path d="M22 7h5v5"/></svg>',
@@ -507,7 +504,7 @@ function primeiro(n){n=String(n||'').trim().split(/\s+/)[0]||'';return n.charAt(
 function listaPt(arr){if(arr.length<2)return arr.join('');return arr.slice(0,-1).join(', ')+' e '+arr[arr.length-1];}
 function digits(v){return (v||'').replace(/\D/g,'');}
 function opt(id){var i=S.a[id];return (i==null||!P[id].opts[i])?null:P[id].opts[i];}
-function tri(f, alt, cls){return '<figure class="tri'+(cls?' '+cls:'')+'" style="margin:0 auto"><img src="img/'+f+'.webp" alt="'+esc(alt)+'" loading="lazy" decoding="async"></figure>';}
+function tri(f, alt, cls){return '<figure class="tri'+(cls?' '+cls:'')+'"><img src="img/'+f+'.webp" alt="'+esc(alt)+'" decoding="async"></figure>';}
 
 function track(name, params){
   params = params || {};
@@ -528,7 +525,7 @@ function progresso(){
   var n=QORDER.indexOf(id);
   if(n>=0) labelEl.innerHTML='<b>'+(n+1)+'</b>/'+QORDER.length;
   else if(id==='contato') labelEl.innerHTML='<b>Quase lá</b>';
-  else if(id==='resultado'||id==='whats') labelEl.innerHTML='<b>Resultado</b>';
+  else if(id==='resultado'||id==='plano'||id==='whats') labelEl.innerHTML='<b>Resultado</b>';
   else labelEl.innerHTML='<b>Case</b>';
   backEl.disabled = id==='resultado';
 }
@@ -544,9 +541,32 @@ function mostrar(dir){
   if(LIGAR[id]) LIGAR[id](); else if(P[id]) ligarPergunta(id);
   ligarComuns();
   semQuebra(stage);
+  encaixar();
+  /* Fotos que ainda estão carregando: mede de novo quando chegarem */
+  $$('img',stage).forEach(function(im){ if(!im.complete) im.addEventListener('load', encaixarDepois, {once:true}); });
   var h=$('h1',stage);
   if(h && dir){ h.setAttribute('tabindex','-1'); try{h.focus({preventScroll:true});}catch(e){} }
   track('quiz_etapa',{etapa:id, posicao:S.i});
+}
+/* Sem rolagem: se a tela não couber, compacta em até 4 níveis (ver comentário no topo). */
+function encaixar(){
+  var sc=$('.screen',stage), t=sc && $('.tela',sc), b=document.body;
+  b.classList.remove('fit1','fit2','fit3','fit4');
+  if(!t) return;
+  var cs=getComputedStyle(sc);
+  function cabe(){ return t.getBoundingClientRect().height <= sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 1; }
+  for(var n=1; n<=4 && !cabe(); n++) b.classList.add('fit'+n);
+}
+var tEnc=null;
+function encaixarDepois(){ clearTimeout(tEnc); tEnc=setTimeout(encaixar, 60); }
+window.addEventListener('resize', function(){
+  var a=document.activeElement;
+  if(a && a.tagName==='INPUT') return;   // teclado do celular abrindo: não mexe
+  encaixarDepois();
+});
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(encaixar);
+  if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', encaixarDepois);
 }
 function avancar(){ S.i=Math.min(S.i+1,FLOW.length-1); mostrar(1); }
 function voltar(){ if(S.i<=0) return; S.i--; if(FLOW[S.i]==='analise') S.i--; mostrar(-1); }
@@ -556,25 +576,14 @@ function semQuebra(raiz){
 }
 function seguir(){ var g=$('#go',stage); if(g) g.addEventListener('click', avancar); }
 function botao(txt,id){ return '<button type="button" class="btn" id="'+(id||'go')+'">'+esc(txt||'Continuar')+IC.arrow+'</button>'; }
+function vbtn(key, cls){ return '<button type="button" class="vbtn'+(cls?' '+cls:'')+'" data-yt="'+key+'"><i>'+IC.play+'</i><span>'+esc(VIDEOS[key].bt)+'</span></button>'; }
 
-/* Vídeo: miniatura com play; o iframe do YouTube só entra no clique */
-function video(key){
-  var v=VIDEOS[key];
-  return '<div class="vbox"><button type="button" class="yt" data-yt="'+key+'" style="background-image:url(https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg)" aria-label="Assistir: '+esc(v.cap)+'"><span class="play">'+IC.play+'</span></button><p class="vcap">'+esc(v.cap)+'</p><p class="fonte">'+esc(v.fonte)+'</p></div>';
-}
 function ligarComuns(){
-  $$('[data-yt]',stage).forEach(function(b){
-    b.addEventListener('click', function(){
-      var v=VIDEOS[b.dataset.yt];
-      b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1" title="'+esc(v.cap)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-      b.style.cursor='default'; b.removeAttribute('aria-label');
-      track('video_play',{video:b.dataset.yt});
-    }, {once:true});
-  });
+  $$('[data-yt]',stage).forEach(function(b){ b.addEventListener('click', function(){ abrirVideo(b.dataset.yt); }); });
   $$('[data-m]',stage).forEach(function(b){ b.addEventListener('click', function(){ abrirBio(b.dataset.m); }); });
 }
 
-/* ======================= COMPONENTES DE PERGUNTA ======================= */
+/* ======================= PERGUNTAS ======================= */
 function optHtml(id,o,i,multi){
   var sel = multi ? (S.a[id]||[]).indexOf(i)>=0 : S.a[id]===i;
   var tick='<span class="tick" aria-hidden="true">'+IC.check+'</span>';
@@ -584,7 +593,7 @@ function optHtml(id,o,i,multi){
 var TELAS={}, LIGAR={};
 TELAS.pergunta=function(id){
   var q=P[id];
-  return '<div class="tela q"><h1 class="h-q">'+esc(q.t)+'</h1>'+(q.sub?'<p class="sub">'+esc(q.sub)+'</p>':'')+
+  return '<div class="tela q"><h1 class="h-q">'+esc(q.t)+'</h1>'+(q.sub?'<p class="sub x">'+esc(q.sub)+'</p>':'')+
     '<div class="opts'+(q.multi?' multi':'')+'" role="group" aria-label="Opções de resposta">'+q.opts.map(function(o,i){return optHtml(id,o,i,q.multi);}).join('')+'</div>'+
     (q.multi?botao('Continuar'):'')+'</div>';
 };
@@ -620,12 +629,12 @@ function ligarPergunta(id){
 TELAS.intro=function(){
   var cards=P.momento.opts.map(function(o,i){ return '<button type="button" class="card-opt" data-i="'+i+'" aria-pressed="'+(S.a.momento===i)+'">'+IC[o.ic]+'<span>'+esc(o.l)+'</span></button>'; }).join('');
   return '<div class="tela">'+
-    '<p class="tag">Diagnóstico de Liderança</p>'+
+    '<p class="tag x">Diagnóstico de Liderança</p>'+
     '<h1 class="h1">A promoção veio pela sua competência técnica. <span class="y">Agora, que líder você é?</span></h1>'+
-    '<p class="lead">11 perguntas rápidas para descobrir em que ponto da virada de técnico para líder você está e com quem aprender o próximo passo.</p>'+
-    '<div class="fatos"><span>3 minutos</span><span>Resultado na hora</span></div>'+
-    '<div role="group" aria-labelledby="q1t" style="display:grid;gap:14px"><h2 id="q1t" class="h-q" style="font-size:22px">'+esc(P.momento.t)+'</h2><div class="cards">'+cards+'</div></div>'+
-    '<div class="selo">'+tri('flavio-augusto','Flávio Augusto','')+'<p>A Conquer é a escola de negócios do grupo de <b>Flávio Augusto</b>, com aulas presenciais aqui em Brasília.</p></div>'+
+    '<p class="lead x2">11 perguntas rápidas para descobrir que líder você é hoje e com quem aprender o próximo passo.</p>'+
+    '<div class="fatos x"><span>3 minutos</span><span>Resultado na hora</span></div>'+
+    '<div role="group" aria-labelledby="q1t" style="display:grid;gap:calc(var(--g)*.7)"><h2 id="q1t" class="h-q" style="font-size:calc(var(--hs)*21px)">'+esc(P.momento.t)+'</h2><div class="cards">'+cards+'</div></div>'+
+    '<div class="selo">'+tri('flavio-augusto','Flávio Augusto','')+'<p>A escola de negócios do grupo de <b>Flávio Augusto</b></p></div>'+
   '</div>';
 };
 LIGAR.intro=function(){
@@ -643,22 +652,21 @@ LIGAR.intro=function(){
 /* Case 1: Flávio Augusto */
 TELAS.flavio=function(){
   return '<div class="tela">'+
-    '<p class="tag">Quem está por trás da Conquer</p>'+
+    '<p class="tag x">Quem está por trás da Conquer</p>'+
     '<div class="poster">'+
       tri('flavio-augusto','Flávio Augusto da Silva','')+
-      '<p class="quem">Flávio Augusto da Silva<br>Fundador e chairman · Wiser Educação</p>'+
-      '<h2>Começou com R$ 20 mil do cheque especial.</h2>'+
-      '<ol class="linha">'+
-        '<li><b>1995</b><span>Funda a Wise Up com R$ 20 mil do cheque especial</span></li>'+
-        '<li><b>2013</b><span>Vende a Wise Up por R$ 877 milhões e a recompra em 2015</span></li>'+
-        '<li><b>2015</b><span>Leva o Orlando City à MLS, a elite do futebol dos EUA</span></li>'+
-        '<li><b>2024</b><span>A Wiser compra 100% da Conquer</span></li>'+
-        '<li><b>Hoje</b><span>Chairman da Wiser Educação e criador do Geração de Valor</span></li>'+
-      '</ol>'+
+      '<p class="quem">Flávio Augusto · Wiser Educação</p>'+
+      '<h1>Começou com R$ 20 mil do cheque especial.</h1>'+
     '</div>'+
-    '<p class="lead">Por trás de cada aula está a visão de quem construiu, do zero, um grupo de educação com <b>mais de 500 mil alunos</b>. E quem constrói um grupo desse tamanho sabe: <b>ninguém cresce sozinho, cresce com time.</b></p>'+
-    video('flavio')+
-    botao('Continuar o diagnóstico')+
+    '<div class="nums">'+
+      '<div><b>R$ 877 mi</b><span>venda da Wise Up, em 2013</span></div>'+
+      '<div><b>500 mil+</b><span>alunos no grupo dele</span></div>'+
+      '<div><b>MLS</b><span>levou o Orlando City à elite dos EUA</span></div>'+
+      '<div><b>100%</b><span>da Conquer comprada em 2024</span></div>'+
+    '</div>'+
+    '<p class="lead x2">A Conquer é a escola de negócios do grupo dele. <b>Por trás de cada aula, a visão de quem formou times do zero.</b></p>'+
+    vbtn('flavio','x')+
+    botao('Continuar')+
   '</div>';
 };
 LIGAR.flavio=seguir;
@@ -670,7 +678,7 @@ TELAS.virada=function(){
     sozinho:['Faz tudo sozinho porque “é mais rápido”','Delega com clareza e desenvolve o time'],
     conversa:['Evita conversas difíceis','Dá feedback direto, sem perder a relação'],
     decide:['Trava na hora de decidir','Decide com critério e sustenta a decisão'],
-    colega:['É visto como “o colega que virou chefe”','É reconhecido como líder, pelo time e pela diretoria'],
+    colega:['É visto como “o colega que virou chefe”','É reconhecido como líder pelo time e pela diretoria'],
     incendio:['Vive apagando incêndio','Prioriza, planeja e mantém a calma sob pressão']
   };
   if(sit.indexOf(3)>=0 || e===0) linhas.push('sozinho');
@@ -682,11 +690,10 @@ TELAS.virada=function(){
   linhas=linhas.slice(0,3);
   var n=sit.filter(function(i){return i!==6;}).length;
   return '<div class="tela">'+
-    '<p class="tag">A virada</p>'+
+    '<p class="tag x">A virada</p>'+
     '<h1 class="h-case">Ninguém te ensinou a liderar. <span class="y">Mas já cobram como se tivessem ensinado.</span></h1>'+
-    '<p class="lead">'+(n? 'Você marcou '+n+(n>1?' situações':' situação')+'. Nenhuma delas é falta de competência: é o que a formação técnica não ensina. <b>E isso se aprende.</b>' : 'Liderança, comunicação e postura de gestor não vêm com o cargo. <b>Mas se aprendem.</b>')+'</p>'+
-    '<div class="virada">'+linhas.map(function(k){ return '<div class="vrow"><span class="a">'+esc(R[k][0])+'</span><span class="seta">▼</span><span class="d">'+esc(R[k][1])+'</span></div>'; }).join('')+'</div>'+
-    '<p class="small">É o que muda na prática, segundo a Conquer, para quem passa pelo programa.</p>'+
+    '<p class="lead x">'+(n? 'Você marcou '+n+(n>1?' situações':' situação')+'. Não é falta de competência: <b>é o que a formação técnica não ensina.</b>' : 'Liderança e postura de gestor não vêm com o cargo. <b>Mas se aprendem.</b>')+'</p>'+
+    '<div class="virada">'+linhas.map(function(k,j){ return '<div class="vrow'+(j===2?' x2':'')+'"><span class="a">'+esc(R[k][0])+'</span><span class="d">'+esc(R[k][1])+'</span></div>'; }).join('')+'</div>'+
     botao('Continuar')+
   '</div>';
 };
@@ -697,54 +704,52 @@ TELAS.lidia=function(){
   var m=opt('momento'), k=m?m.k:'';
   var ponte = k==='tecnico' ? 'Ela também começou longe da cadeira de chefe.' : k==='novo' ? 'Ela também já foi gestora de primeira viagem.' : k==='empresario' ? 'Sob a liderança dela, o faturamento do Sabin quintuplicou.' : 'Ela subiu um degrau de cada vez, de dentro da empresa.';
   return '<div class="tela">'+
-    '<p class="tag">Sua professora</p>'+
+    '<p class="tag">Sua professora na Conquer</p>'+
     '<div class="estrela">'+
       tri('lidia-abdalla','Lídia Abdalla','borda cor')+
-      '<span class="selo-prof">Professora da Conquer</span>'+
       '<p class="nome">Lídia Abdalla</p>'+
       '<p class="cargo">CEO do Grupo Sabin</p>'+
-      '<h1 class="h-case" style="font-size:clamp(26px,7vw,31px)">De trainee a CEO, <span class="y">dentro da mesma empresa.</span></h1>'+
-      '<ol class="linha claro">'+
-        '<li><b>1999</b><span>Entra no Sabin como trainee</span></li>'+
-        '<li><b>Depois</b><span>Coordenação, gerência e superintendência técnica</span></li>'+
-        '<li class="top"><b>2014</b><span>Primeira CEO profissional do grupo</span></li>'+
-      '</ol>'+
+      '<h1 class="h-case">De trainee a CEO, <span class="y">na mesma empresa.</span></h1>'+
     '</div>'+
-    '<p class="lead">'+esc(ponte)+' <b>Uma carreira construída de dentro, o mesmo caminho que você está trilhando.</b> E é ela quem vai estar na sala de aula.</p>'+
-    '<div class="num-dest"><div><b>5×</b><span>o faturamento do Sabin sob a liderança dela</span></div><div><b>15 anos</b><span>de trainee a CEO</span></div></div>'+
-    video('lidia')+
-    botao('Continuar o diagnóstico')+
+    '<div class="nums tres"><div><b>1999</b><span>trainee</span></div><div><b>2014</b><span>CEO</span></div><div><b>5×</b><span>faturamento</span></div></div>'+
+    '<p class="lead x">'+esc(ponte)+' <b>E é ela quem vai estar na sala de aula.</b></p>'+
+    vbtn('lidia','x2')+
+    botao('Continuar')+
   '</div>';
 };
 LIGAR.lidia=seguir;
 
-/* Case 4: todos os mentores */
+/* Case 4: todos os mentores, em carrossel (desliza para o lado; nada de rolar para baixo) */
 TELAS.mentores=function(){
-  var l=M.lidia;
-  var grade=MORDEM.map(function(k){ var m=M[k]; return '<button type="button" class="mcard" data-m="'+k+'">'+tri(m.f,m.n,'')+'<b>'+esc(m.n)+'</b><span>'+esc(m.c)+'</span></button>'; }).join('');
+  var cards=MORDEM.map(function(k){ var m=M[k]; return '<button type="button" class="mcard'+(k==='lidia'?' dest':'')+'" data-m="'+k+'">'+tri(m.f,m.n,'')+'<b>'+esc(m.n)+'</b><span>'+esc(m.c)+'</span></button>'; }).join('');
   return '<div class="tela">'+
-    '<p class="tag">Mentores de referência</p>'+
+    '<p class="tag x">13 mentores de referência</p>'+
     '<h1 class="h-case">Aprenda com quem <span class="y">lidera de verdade.</span></h1>'+
-    '<p class="lead">Executivos, CEOs e especialistas que vivem a gestão no dia a dia e levam para a sala o que funciona na prática.</p>'+
-    '<button type="button" class="mdest" data-m="lidia">'+tri(l.f,l.n,'')+'<b>'+esc(l.n)+'</b><span>CEO do Grupo Sabin</span><p>Entrou como trainee em 1999 e chegou a CEO em 2014.</p></button>'+
-    '<div class="mgrid">'+grade+'</div>'+
-    '<p class="small">Toque em um mentor para ler a trajetória.</p>'+
+    '<p class="lead x2">CEOs, executivos e especialistas que vivem a gestão no dia a dia.</p>'+
+    '<div class="mcar" id="mcar" aria-label="Mentores do programa">'+cards+'</div>'+
+    '<div class="mcar-nav"><button type="button" id="mPrev" aria-label="Mentores anteriores">'+IC.prev+'</button><span>Deslize · toque para ler</span><button type="button" id="mNext" aria-label="Próximos mentores">'+IC.next+'</button></div>'+
     botao('Continuar')+
   '</div>';
 };
-LIGAR.mentores=seguir;
+LIGAR.mentores=function(){
+  var c=$('#mcar',stage);
+  function passo(d){ c.scrollBy({left:d*c.clientWidth*.9, behavior:reduz()?'auto':'smooth'}); }
+  $('#mPrev',stage).addEventListener('click', function(){ passo(-1); });
+  $('#mNext',stage).addEventListener('click', function(){ passo(1); });
+  seguir();
+};
 
 /* Case 5: a Conquer e o formato */
 TELAS.formato=function(){
   return '<div class="tela">'+
-    '<p class="tag">Conquer Presencial · Brasília</p>'+
+    '<p class="tag x">Conquer Presencial · Brasília</p>'+
     '<h1 class="h-case">Não seja quadrado. <span class="y">Seja triângulo.</span></h1>'+
-    '<div class="faixa-num"><div><b>5 mi+</b><span>alunos impactados</span></div><div><b>125+</b><span>países alcançados</span></div><div><b>350+</b><span>professores</span></div><div><b>1.000+</b><span>empresas parceiras</span></div></div>'+
+    '<div class="nums"><div><b>5 mi+</b><span>alunos impactados</span></div><div><b>350+</b><span>professores</span></div><div class="x2"><b>125+</b><span>países</span></div><div class="x2"><b>1.000+</b><span>empresas parceiras</span></div></div>'+
     '<ul class="formato">'+
-      '<li><b>Aulas presenciais semanais</b><span>Encontros de 1h20, aqui em Brasília</span></li>'+
-      '<li><b>Metodologia #mãonamassa</b><span>Casos reais e aplicação imediata com o seu time</span></li>'+
-      '<li><b>Turmas novas todo mês</b><span>Não precisa esperar o semestre</span></li>'+
-      '<li><b>Certificado</b><span>Digital a cada trilha e físico ao concluir o programa</span></li>'+
+      '<li><b>Presencial</b>, 1x por semana (1h20)</li>'+
+      '<li>Metodologia <b>#mãonamassa</b></li>'+
+      '<li><b>Turmas novas</b> todo mês</li>'+
+      '<li class="x">Certificado digital e físico</li>'+
     '</ul>'+
     botao('Continuar')+
   '</div>';
@@ -762,7 +767,7 @@ TELAS.contato=function(){
       '<input type="text" name="empresa" id="inEmp" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">'+
       botao('Ver o meu resultado')+
     '</form>'+
-    '<p class="priv">Usamos seus dados só para falar com você e medir o resultado dos nossos anúncios.</p>'+
+    '<p class="priv x">Usamos seus dados só para falar com você e medir o resultado dos nossos anúncios.</p>'+
   '</div>';
 };
 function maskPhone(v){
@@ -790,8 +795,8 @@ LIGAR.contato=function(){
 
 /* Análise */
 TELAS.analise=function(){
-  var itens=['Lendo as suas respostas','Comparando com as 3 grandes habilidades do programa','Encontrando a sua prioridade','Separando os mentores para o seu caso'];
-  return '<div class="tela"><div class="ring" aria-hidden="true" style="width:132px;margin:0 auto"><svg viewBox="0 0 132 132"><circle class="r-bg" cx="66" cy="66" r="58"/><circle class="r-fg" id="ringFg" cx="66" cy="66" r="58"/></svg><b id="ringN">0%</b></div>'+
+  var itens=['Lendo as suas respostas','Comparando com as 3 habilidades','Encontrando a sua prioridade','Separando os mentores para você'];
+  return '<div class="tela"><div class="ring" aria-hidden="true"><svg viewBox="0 0 132 132"><circle class="r-bg" cx="66" cy="66" r="58"/><circle class="r-fg" id="ringFg" cx="66" cy="66" r="58"/></svg><b id="ringN">0%</b></div>'+
     '<h1 class="h-q">'+esc(S.nome)+', estamos montando o seu diagnóstico.</h1>'+
     '<ul class="checks">'+itens.map(function(t){return '<li><i>'+IC.check+'</i><span>'+esc(t)+'</span></li>';}).join('')+'</ul></div>';
 };
@@ -815,59 +820,63 @@ function calcular(){
   ['erro','decisao','diretoria','incendio','desafio'].forEach(function(id){ var o=opt(id); if(o) soma(o.w); });
   var pct={}; for(var k in e) pct[k]=Math.min(100,Math.round(e[k]/MAXE[k]*100));
   var top='P'; ['C','G'].forEach(function(k){ if(pct[k]>pct[top]) top=k; });
-  /* Desempate pelo desafio escolhido */
   var d=opt('desafio'); if(d && d.w){ var dk=Object.keys(d.w).sort(function(a,b){return d.w[b]-d.w[a];})[0]; if(pct[dk]===pct[top]) top=dk; }
-  var media=Math.round((pct.P+pct.C+pct.G)/3);
   var m=opt('momento'), mk=m?m.k:'lider';
   var PERFIS={
-    tecnico:{n:'Futuro líder', t:'Você tem a competência técnica. O que falta para a promoção é mostrar postura, visão e comunicação de líder, antes mesmo do cargo.'},
-    novo:{n:'Líder recém-promovido', t:'O cargo chegou antes do preparo, como acontece com quase todo mundo. Os primeiros meses definem como o time vai enxergar você.'},
-    lider:{n:'Líder em evolução', t:'Você já tem time e já entrega. O próximo nível é liderar com método, para o time crescer sem depender de você em tudo.'},
-    empresario:{n:'Líder-empreendedor', t:'O negócio cresce até onde o dono consegue liderar. Formar e conduzir um time forte é o que libera você para crescer.'}
+    tecnico:{n:'Futuro líder', t:'A competência técnica você tem. Falta mostrar postura, visão e comunicação de líder, antes do cargo.'},
+    novo:{n:'Líder recém-promovido', t:'O cargo chegou antes do preparo. Os primeiros meses definem como o time vai enxergar você.'},
+    lider:{n:'Líder em evolução', t:'Você já tem time e entrega. O próximo nível é liderar com método, sem o time depender de você.'},
+    empresario:{n:'Líder-empreendedor', t:'O negócio cresce até onde o dono consegue liderar. Um time forte é o que libera você.'}
   };
-  var perfil=PERFIS[mk];
-  return {e:e, pct:pct, top:top, media:media, perfil:perfil, mk:mk};
+  return {e:e, pct:pct, top:top, perfil:PERFIS[mk], mk:mk};
 }
 function nivel(p){ return p>=55?2 : p>=25?1 : 0; }
-var NIVEL=['Ponto forte','Em desenvolvimento','Prioridade'];
+var NIVEL=['Forte','Em evolução','Atenção'];
 function achados(r){
   var a=S.a, out=[], sit=(a.situacoes||[]).filter(function(i){return i!==6;});
-  if(a.erro===0) out.push('Você refaz o trabalho do time. Isso resolve o hoje e trava o crescimento de todo mundo, inclusive o seu.');
-  if(a.erro===1) out.push('Você evita a conversa difícil para não criar clima. Feedback direto, sem perder a relação, se aprende.');
-  if(a.decisao===0) out.push('Diante de duas urgências, você espera alguém decidir. Decidir com critério é o que mais diferencia o líder do técnico.');
-  if(a.decisao===1) out.push('Você resolve tudo sozinho(a), nem que vire a noite. Delegar com clareza devolve o seu tempo.');
-  if(a.diretoria===0||a.diretoria===2) out.push('Defender as suas ideias diante da diretoria ainda é um ponto difícil. É ali que a sua liderança fica visível.');
-  if(a.incendio===0) out.push('Quase toda a sua semana vai para apagar incêndio. Sem tempo para planejar, o time só reage.');
-  if(sit.length>=3) out.push('Você já viveu '+sit.length+' das 6 situações mais comuns de quem assume uma liderança sem preparo.');
+  if(a.erro===0) out.push('Você refaz o trabalho do time. Resolve o hoje e trava o crescimento de todos.');
+  if(a.erro===1) out.push('Você evita a conversa difícil. Feedback direto, sem perder a relação, se aprende.');
+  if(a.decisao===0) out.push('Com duas urgências, você espera alguém decidir. Decidir com critério é o que separa líder de técnico.');
+  if(a.decisao===1) out.push('Você resolve tudo sozinho(a). Delegar com clareza devolve o seu tempo.');
+  if(a.diretoria===0||a.diretoria===2) out.push('Defender ideias diante da diretoria ainda pesa. É ali que a liderança fica visível.');
+  if(a.incendio===0) out.push('Quase toda a sua semana vai para apagar incêndio. Sem planejar, o time só reage.');
+  if(sit.length>=3) out.push('Você já viveu '+sit.length+' das 6 situações mais comuns de quem lidera sem preparo.');
   else if(sit.length) out.push('Você já viveu '+listaPt(sit.map(function(i){return P.situacoes.opts[i].s;}))+'.');
-  if(!out.length) out.push('Suas respostas mostram uma base sólida. O próximo passo é ganhar escala: liderar mais gente sem perder a qualidade.');
-  return out.slice(0,3);
+  if(!out.length) out.push('Suas respostas mostram uma base sólida. O próximo passo é liderar mais gente sem perder qualidade.');
+  return out.slice(0,2);
 }
 
-/* Resultado */
+/* Resultado 1/2: perfil e as 3 habilidades */
 TELAS.resultado=function(){
-  var r=S.res||calcular(), ex=EIXOS[r.top], meta=opt('meta');
-  var eixos=['P','C','G'].map(function(k){ var n=nivel(r.pct[k]); return '<div class="eixo n'+n+(k===r.top?' pri':'')+'"><div class="eixo-top"><b>'+esc(EIXOS[k].n)+'</b><span>'+(k===r.top?'Prioridade':NIVEL[n])+'</span></div><div class="trk"><i data-w="'+Math.max(6,r.pct[k])+'"></i></div></div>'; }).join('');
-  var rostos=ex.mentores.map(function(k){ var m=M[k]; return '<button type="button" class="rosto" data-m="'+k+'">'+tri(m.f,m.n,'')+'<b>'+esc(m.n)+'</b></button>'; }).join('');
+  var r=S.res||calcular(), ex=EIXOS[r.top];
+  var eixos=['P','C','G'].map(function(k){ var n=k===r.top?2:Math.min(1,nivel(r.pct[k])); return '<div class="eixo n'+n+(k===r.top?' pri':'')+'"><b>'+esc(EIXOS[k].n)+'</b><div class="eixo-bar"><div class="trk"><i data-w="'+Math.max(6,r.pct[k])+'"></i></div><span>'+(k===r.top?'Prioridade':NIVEL[n])+'</span></div></div>'; }).join('');
   return '<div class="tela">'+
-    '<p class="tag">Resultado do seu diagnóstico</p>'+
-    '<div class="perfil"><p class="tag">Seu perfil hoje</p><h2>'+esc(r.perfil.n)+'</h2><p>'+esc(r.perfil.t)+'</p></div>'+
+    '<div class="perfil"><p class="tag x">Seu perfil hoje</p><h2>'+esc(r.perfil.n)+'</h2><p class="x2">'+esc(r.perfil.t)+'</p></div>'+
     '<h1 class="h-q">'+esc(S.nome||'Você')+', comece por <span class="y">'+esc(ex.n)+'.</span></h1>'+
-    '<p class="lead">É a trilha que mais aproxima você de '+esc(meta?meta.s:'o próximo passo da sua carreira')+': '+esc(ex.foco)+'.</p>'+
     '<div class="eixos">'+eixos+'</div>'+
-    '<h2 class="h-sec">O que as suas respostas mostram</h2>'+
-    '<ul class="achados">'+achados(r).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
-    '<h2 class="h-sec">Quem vive isso no dia a dia</h2>'+
-    '<div class="rostos">'+rostos+'</div>'+
-    '<p class="small">Mentores do programa com experiência nesse tema. A grade de cada trilha você conhece na conversa.</p>'+
-    botao('Ver o meu próximo passo')+
-    '<p class="small">Diagnóstico educativo, gerado a partir das suas respostas.</p>'+
+    botao('Ver o que isso mostra')+
+    '<p class="small x">Diagnóstico educativo, gerado a partir das suas respostas.</p>'+
   '</div>';
 };
 LIGAR.resultado=function(){
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ $$('.eixo .trk i',stage).forEach(function(i){ i.style.width=i.dataset.w+'%'; }); }); });
   seguir();
 };
+
+/* Resultado 2/2: o que as respostas mostram e com quem aprender */
+TELAS.plano=function(){
+  var r=S.res||calcular(), ex=EIXOS[r.top], meta=opt('meta'), ach=achados(r);
+  var rostos=ex.mentores.map(function(k,j){ var m=M[k]; return '<button type="button" class="rosto'+(j===3?' x':'')+'" data-m="'+k+'">'+tri(m.f,m.n,k==='lidia'?'cor':'')+'<b>'+esc(m.n.split(' ')[0])+'</b></button>'; }).join('');
+  return '<div class="tela">'+
+    '<p class="tag x">Seu próximo passo</p>'+
+    '<h1 class="h-q">Para '+esc(meta?meta.s:'dar o próximo passo')+', foque em <span class="y">'+esc(ex.foco)+'.</span></h1>'+
+    '<ul class="achados">'+ach.map(function(t,j){return '<li'+(j?' class="x2"':'')+'>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<h2 class="h-sec">Quem vive isso no dia a dia</h2>'+
+    '<div class="rostos">'+rostos+'</div>'+
+    botao('Ver o meu próximo passo')+
+  '</div>';
+};
+LIGAR.plano=seguir;
 
 /* Última tela: WhatsApp do Alberto com o diagnóstico na mensagem */
 function mensagem(){
@@ -883,18 +892,16 @@ function mensagem(){
 TELAS.whats=function(){
   var r=S.res||calcular();
   return '<div class="tela">'+
-    '<p class="tag">Seu próximo passo</p>'+
+    '<p class="tag x">Seu próximo passo</p>'+
     '<h1 class="h-case">Competência técnica te trouxe até aqui. <span class="y">Liderança te leva adiante.</span></h1>'+
-    '<div class="alberto"><span class="ic">'+IC.zap+'</span><p class="lead"><b>Converse com o Alberto, da Conquer Sudoeste.</b> Ele mostra a grade de '+esc(EIXOS[r.top].n)+', a agenda e as condições da próxima turma. Sem compromisso.</p></div>'+
+    '<p class="lead"><b>Converse com o Alberto, da Conquer Sudoeste.</b> Ele mostra a grade de '+esc(EIXOS[r.top].n)+', a agenda e as condições da próxima turma.</p>'+
     '<a class="btn zap" id="btnZap" href="'+esc('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(mensagem()))+'" target="_blank" rel="noopener">'+IC.zap+'Falar com o Alberto</a>'+
-    '<p class="small">A mensagem já vai pronta, com o seu diagnóstico:</p>'+
-    '<div class="msg">'+esc(mensagem())+'</div>'+
-    '<p class="endereco">Conquer Brasília · Sudoeste<br>SIG, Quadra 03, em frente ao Pavilhão do Parque da Cidade</p>'+
+    '<details class="msgbox x"><summary>Ver a mensagem pronta</summary><div class="msg">'+esc(mensagem())+'</div></details>'+
+    '<p class="endereco x2">Conquer Brasília · Sudoeste<br>SIG, Quadra 03, em frente ao Pavilhão do Parque da Cidade</p>'+
   '</div>';
 };
 LIGAR.whats=function(){
-  var b=$('#btnZap',stage);
-  b.addEventListener('click', function(){ track('whatsapp_clique',{prioridade:EIXOS[(S.res||calcular()).top].n}); });
+  $('#btnZap',stage).addEventListener('click', function(){ track('whatsapp_clique',{prioridade:EIXOS[(S.res||calcular()).top].n}); });
 };
 
 /* ======================= LEAD ======================= */
@@ -919,27 +926,37 @@ function enviarLead(){
   try{ fetch(CONFIG.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}); }catch(e){}
 }
 
-/* ======================= BIO DO MENTOR ======================= */
-var dlg=$('#bio'), bioIn=$('#bioIn');
+/* ======================= DIÁLOGOS ======================= */
+var dlgBio=$('#bio'), bioIn=$('#bioIn'), dlgVid=$('#vid'), vidIn=$('#vidIn');
+function fechaX(d){ return '<button type="button" class="dlg-x" aria-label="Fechar">'+IC.x+'</button>'; }
 function abrirBio(k){
   var m=M[k]; if(!m) return;
-  bioIn.innerHTML='<button type="button" class="bio-x" id="bioX" aria-label="Fechar">'+IC.x+'</button>'+tri(m.f,m.n,'cor')+'<h2 id="bioNome">'+esc(m.n)+'</h2><p class="r">'+esc(m.r)+'</p>'+m.b.map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
+  bioIn.innerHTML=fechaX()+tri(m.f,m.n,'cor')+'<h2 id="bioNome">'+esc(m.n)+'</h2><p class="r">'+esc(m.r)+'</p>'+m.b.map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
   semQuebra(bioIn);
-  $('#bioX',bioIn).addEventListener('click', function(){ dlg.close(); });
+  $('.dlg-x',bioIn).addEventListener('click', function(){ dlgBio.close(); });
   track('mentor_bio',{mentor:k});
-  if(dlg.showModal) dlg.showModal();
+  if(dlgBio.showModal) dlgBio.showModal();
 }
-dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+function abrirVideo(key){
+  var v=VIDEOS[key]; if(!v) return;
+  vidIn.innerHTML=fechaX()+'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1" title="'+esc(v.cap)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'+
+    '<b id="vidCap">'+esc(v.cap)+'</b><p>'+esc(v.fonte)+'</p><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">Abrir no YouTube</a>';
+  $('.dlg-x',vidIn).addEventListener('click', function(){ dlgVid.close(); });
+  track('video_play',{video:key});
+  if(dlgVid.showModal) dlgVid.showModal(); else window.open('https://www.youtube.com/watch?v='+v.id,'_blank');
+}
+[dlgBio,dlgVid].forEach(function(d){ d.addEventListener('click', function(e){ if(e.target===d) d.close(); }); });
+dlgVid.addEventListener('close', function(){ vidIn.innerHTML=''; });
 
 /* ======================= TECLADO ======================= */
 document.addEventListener('keydown', function(e){
-  if(e.altKey||e.ctrlKey||e.metaKey||dlg.open) return;
+  if(e.altKey||e.ctrlKey||e.metaKey||dlgBio.open||dlgVid.open) return;
   var t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
   var k=e.key?e.key.toUpperCase():'';
   if(/^[A-G]$/.test(k)){ var o=$$('.opt, .card-opt',stage).filter(function(x){return !x.closest('.multi');}), i=k.charCodeAt(0)-65; if(o[i]){ e.preventDefault(); o[i].click(); } }
 });
 
-/* ======================= EXEMPLO (#exemplo) ======================= */
+/* ======================= ATALHOS ======================= */
 function exemplo(){
   S.nome='Carla'; S.nomeCompleto='Carla Souza'; S.whats='5561999999999';
   S.a={momento:0, cargo:2, time:1, situacoes:[0,3,4], erro:0, decisao:1, diretoria:2, incendio:1, meta:1, desafio:0, prontidao:0};
