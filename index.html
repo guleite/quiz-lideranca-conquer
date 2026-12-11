@@ -184,6 +184,10 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-6%;widt
 .poster{display:grid;gap:calc(var(--g)*.6);justify-items:center;padding:calc(var(--g)*1.1) 14px;border-radius:16px;background:var(--y);color:#000}
 .poster .tri{width:calc(var(--im)*130px);height:calc(var(--im)*136px)}
 .poster .tri img{object-position:50% 18%}
+/* Foto ao lado do título: ocupa pouca altura e fica sempre visível */
+.poster.lado{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:calc(var(--g)*.8) 14px calc(var(--g)*.8) 10px}
+.poster.lado .tri{width:calc(var(--im)*104px);height:calc(var(--im)*110px);margin:0}
+.poster.lado>div{display:grid;gap:4px;text-align:center}
 .poster .quem{font-family:var(--mono);font-size:18px;font-weight:600;text-transform:uppercase;line-height:1.2}
 .poster h1{font-size:calc(var(--hs)*clamp(23px,6.2vw,27px))}
 /* Números em grade 2x2 ou 3 colunas */
@@ -657,10 +661,10 @@ LIGAR.intro=function(){
 TELAS.flavio=function(){
   return '<div class="tela">'+
     '<p class="tag x">Quem está por trás da Conquer</p>'+
-    '<div class="poster">'+
-      tri('flavio-augusto','Flávio Augusto da Silva','x')+
-      '<p class="quem">Flávio Augusto · Wiser Educação</p>'+
-      '<h1>Começou com R$ 20 mil do cheque especial.</h1>'+
+    '<div class="poster lado">'+
+      tri('flavio-augusto','Flávio Augusto da Silva','')+
+      '<div><p class="quem">Flávio Augusto · Wiser Educação</p>'+
+      '<h1>Começou com R$ 20 mil do cheque especial.</h1></div>'+
     '</div>'+
     /* Vídeo já tocando, sem som e em loop; os controles do YouTube deixam a pessoa ligar o áudio */
     vauto('flavio')+
