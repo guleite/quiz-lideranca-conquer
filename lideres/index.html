@@ -32,6 +32,7 @@
     Lógica de conversão igual à da LP: cargo-alvo E desafio diferente de "Só estou conhecendo" = lead_qualificado.
 
   MODO TESTE: ?teste=1 no fim do link não envia para a planilha nem dispara eventos.
+  ?teste=planilha grava na planilha (para conferir a integração) sem disparar GTM/Pixel.
   ATALHOS: #exemplo abre um resultado com respostas fictícias; #tela=lidia (flavio, mentores, virada...) abre aquela tela.
 
   CONTEÚDO: só material real. Fotos, cargos e biografias dos mentores e a linha do tempo do Flávio Augusto
@@ -347,9 +348,11 @@ var CONFIG = {
   whatsapp: '5561920044748',   // Alberto, Conquer Sudoeste
   gtmId: 'GTM-N37P72LR',
   metaPixelId: '',             // vazio na LP; preencher se a campanha usar Pixel
-  webhookUrl: 'https://script.google.com/macros/s/AKfycbwAFchXMeZztTXso0ApzGAjp76wth9Y0a6N5bit1CJ2souF6auHSAmTDLwRjXil94RN/exec'  // planilha "Leads - LP Curso de Liderança (Conquer Sudoeste)"
+  webhookUrl: 'https://script.google.com/macros/s/AKfycbzMDrt6rNNCdxGTKk3EyS-fPOScnypOfy-ILVLyDzs6om4zqae4j0JWMY6OlwGGQfKS/exec'  // receptor da planilha "Conquer | Quizes" (os dois quizzes gravam na aba Leads; ver integracao-sheets/)
 };
-var TESTE = /[?&]teste=1\b/.test(location.search);
+/* ?teste=1: não grava na planilha nem dispara eventos. ?teste=planilha: grava na planilha, mas não dispara eventos. */
+var TESTE_PLANILHA = /[?&]teste=planilha\b/.test(location.search);
+var TESTE = TESTE_PLANILHA || /[?&]teste=1\b/.test(location.search);
 
 window.dataLayer = window.dataLayer || [];
 if(!TESTE && CONFIG.gtmId){
@@ -914,10 +917,29 @@ TELAS.whats=function(){
   '</div>';
 };
 LIGAR.whats=function(){
-  $('#btnZap',stage).addEventListener('click', function(){ track('whatsapp_clique',{prioridade:EIXOS[(S.res||calcular()).top].n}); });
+  $('#btnZap',stage).addEventListener('click', function(){
+    track('whatsapp_clique',{prioridade:EIXOS[(S.res||calcular()).top].n});
+    if(S.id) postar({id:S.id, nome:S.nomeCompleto, whatsapp:S.whats, quiz:QUIZ_NOME, etapa:2});   // status "2 · Abriu o WhatsApp"
+  });
 };
 
 /* ======================= LEAD ======================= */
+/* Nome do quiz na coluna "Quiz" da planilha */
+var QUIZ_NOME='Líderes';
+function leadId(){ if(!S.id) S.id='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); return S.id; }
+/* Todas as respostas em uma célula: "Pergunta resposta | Pergunta resposta" */
+function respostasTexto(){
+  return QORDER.map(function(id){
+    var q=P[id], a=S.a[id], t='';
+    if(q.multi) t=(a||[]).map(function(i){return q.opts[i].l;}).join(', ');
+    else if(a!=null && q.opts[a]) t=q.opts[a].l;
+    return t ? q.t+' '+t : '';
+  }).filter(Boolean).join(' | ');
+}
+function postar(dados){
+  if((TESTE && !TESTE_PLANILHA) || !CONFIG.webhookUrl) return;
+  try{ fetch(CONFIG.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}); }catch(e){}
+}
 function qualificado(){ var c=opt('cargo'), d=opt('desafio'); return !!(c&&c.alvo) && !(d&&d.curioso); }
 function enviarLead(){
   var r=S.res, c=opt('cargo'), d=opt('desafio'), q=qualificado();
@@ -929,14 +951,14 @@ function enviarLead(){
     pagina:location.href.split('#')[0], referrer:document.referrer, data:new Date().toISOString(),
     origem:'quiz', lp_versao:'lideres', quiz_momento:(opt('momento')||{}).s||'', quiz_time:(opt('time')||{}).s||'',
     quiz_prontidao:(opt('prontidao')||{}).s||'', quiz_prioridade:EIXOS[r.top].n, quiz_perfil:r.perfil.n,
-    quiz_pontos:'P'+r.pct.P+' C'+r.pct.C+' G'+r.pct.G
+    quiz_pontos:'P'+r.pct.P+' C'+r.pct.C+' G'+r.pct.G,
+    id:leadId(), etapa:1, quiz:QUIZ_NOME, respostas:respostasTexto()
   };
   Object.keys(ORIGEM).forEach(function(k){ lead[k]=ORIGEM[k]; });
   try{ window.dataLayer.push({event:'set_user_data', user_data:{phone_number:'+'+S.whats}}); }catch(e){}
   track(q?'lead_qualificado':'lead_nao_qualificado',{lead_cargo:lead.cargo_valor, lead_desafio:lead.desafio_valor, origem:'quiz'});
-  if(TESTE || S.enviado || !CONFIG.webhookUrl) { if(TESTE) console.log('[teste] lead', lead); return; }
-  S.enviado=true;
-  try{ fetch(CONFIG.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}); }catch(e){}
+  if(TESTE) console.log('[teste] lead', lead);
+  postar(lead);   // a planilha atualiza a mesma linha pelo ID se a pessoa voltar e reenviar
 }
 
 /* ======================= DIÁLOGOS ======================= */

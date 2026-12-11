@@ -6,15 +6,16 @@ Links:
 - Versão principal (quem está virando líder): https://guleite.github.io/quiz-lideranca-conquer/
 - Versão /lideres/ (empresários, diretores e gerentes, baseada em https://cursodeliderançadf.com.br/lideres/): https://guleite.github.io/quiz-lideranca-conquer/lideres/
   - Mesmo design e mesma lógica; muda a argumentação, as perguntas e as posições e desafios (os mesmos valores da LP /lideres/).
-  - O lead vai para a mesma planilha com `lp_versao = lideres`.
+  - O lead vai para a mesma planilha, com a coluna Quiz = "Líderes".
 
 - Uma coluna centralizada em qualquer aparelho: no computador, a visualização é igual à do celular.
   - Fonte mínima de 18 px em todo o quiz.
 - O funil é perguntas e cases, depois nome e WhatsApp, o resultado e por fim o WhatsApp do Alberto.
   - O WhatsApp abre com a mensagem pronta e o diagnóstico.
-- O lead vai para a mesma planilha da LP (`webhookUrl` no bloco `CONFIG`) com `origem = quiz`.
+- Os leads dos dois quizzes vão para a planilha **Conquer | Quizes** (conta Operação Concept), na aba Leads, uma linha por pessoa (`webhookUrl` no bloco `CONFIG`; detalhes em `../integracao-sheets/README.md`).
+  - O status passa de "1 · Deixou o contato" para "2 · Abriu o WhatsApp" quando a pessoa clica no WhatsApp.
   - A regra de lead qualificado é a mesma da LP.
-- Para testar sem gravar na planilha e sem disparar eventos, abra com `?teste=1`. Para ver um resultado de exemplo, abra com `#exemplo`.
+- Para testar sem gravar na planilha e sem disparar eventos, abra com `?teste=1`. Para gravar na planilha sem disparar eventos, `?teste=planilha`. Para ver um resultado de exemplo, abra com `#exemplo`.
 
 Arquivos:
 - `index.html`: a página inteira (textos, perguntas e configuração no bloco `CONFIG` do script).
