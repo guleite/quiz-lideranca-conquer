@@ -389,10 +389,10 @@ var M = {
 /* Ordem do carrossel: Lídia primeiro, depois a ordem da LP (todos com o mesmo visual) */
 var MORDEM = ['lidia','paula','hugo','ana','lucas','daniel','caio','davih','maryane','adriana','roberta','guilherme','leo'];
 
-/* Vídeos públicos no YouTube (abrem numa janela só quando a pessoa toca) */
+/* Vídeos públicos no YouTube: tocam sem som nos cases (vauto). ini = segundo em que o vídeo começa (pula a vinheta) */
 var VIDEOS = {
   flavio:{id:'d6O_gyGVPak', bt:'Assista: Flávio sobre times de alta performance', cap:'Flávio Augusto: como construir times de alta performance', fonte:'Canal O Conselho, de Flávio Augusto'},
-  lidia:{id:'gVxfNwJ3s2A', bt:'Assista: Lídia conta a carreira dela', cap:'Lídia Abdalla: a carreira de uma presidente, de trainee a CEO', fonte:'Entrevista no Fórum Inovação Saúde'}
+  lidia:{id:'gVxfNwJ3s2A', ini:30, bt:'Assista: Lídia conta a carreira dela', cap:'Lídia Abdalla: a carreira de uma presidente, de trainee a CEO', fonte:'Entrevista no Fórum Inovação Saúde'}
 };
 
 /* ======================= AS 3 HABILIDADES DO PROGRAMA ======================= */
@@ -578,7 +578,7 @@ function seguir(){ var g=$('#go',stage); if(g) g.addEventListener('click', avanc
 function botao(txt,id){ return '<button type="button" class="btn" id="'+(id||'go')+'">'+esc(txt||'Continuar')+IC.arrow+'</button>'; }
 function vauto(key){
   var v=VIDEOS[key];
-  return '<div class="vauto"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&mute=1&loop=1&playlist='+v.id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(v.cap)+' ('+esc(v.fonte)+')" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+  return '<div class="vauto"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&mute=1'+(v.ini?'&start='+v.ini:'')+'&loop=1&playlist='+v.id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(v.cap)+' ('+esc(v.fonte)+')" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
 }
 function vbtn(key, cls){ return '<button type="button" class="vbtn'+(cls?' '+cls:'')+'" data-yt="'+key+'"><i>'+IC.play+'</i><span>'+esc(VIDEOS[key].bt)+'</span></button>'; }
 
@@ -716,9 +716,10 @@ TELAS.lidia=function(){
       '<p class="cargo">CEO do Grupo Sabin</p>'+
       '<h1 class="h-case">De trainee a CEO, <span class="y">na mesma empresa.</span></h1>'+
     '</div>'+
-    '<div class="nums tres"><div><b>1999</b><span>trainee</span></div><div><b>2014</b><span>CEO</span></div><div><b>5×</b><span>faturamento</span></div></div>'+
+    /* Vídeo já tocando, sem som e em loop (igual ao do Flávio) */
+    vauto('lidia')+
+    '<div class="nums tres x2"><div><b>1999</b><span>trainee</span></div><div><b>2014</b><span>CEO</span></div><div><b>5×</b><span>faturamento</span></div></div>'+
     '<p class="lead x">'+esc(ponte)+' <b>E é ela quem vai estar na sala de aula.</b></p>'+
-    vbtn('lidia','x2')+
     botao('Continuar')+
   '</div>';
 };
