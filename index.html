@@ -34,7 +34,8 @@
   ATALHOS: #exemplo abre um resultado com respostas fictícias; #tela=lidia (flavio, mentores, virada...) abre aquela tela.
 
   CONTEÚDO: só material real. Fotos, cargos e biografias dos mentores e a linha do tempo do Flávio Augusto
-  são os da LP. Vídeos: YouTube público (canal O Conselho, de Flávio Augusto; Fórum Inovação Saúde, com a Lídia Abdalla).
+  são os da LP. Vídeos: Reel do @conquer.sudoeste com o Flávio Augusto (embed do Instagram, toca no play) e
+  YouTube público do Fórum Inovação Saúde, com a Lídia Abdalla (toca sozinho, sem som).
   Os depoimentos da LP (Janaína, Carlos, Marcelo) não entraram: confirmar com o cliente se são reais antes de usar.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,6 +137,17 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-6%;widt
 .btn svg{width:22px;height:22px;flex:none}
 .vauto{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111;border:1.5px solid var(--y)}
 .vauto iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Reel do Instagram ao lado dos números. O embed é montado com 330 px de largura e reduzido pela escala --ig:
+   54 px de cabeçalho + vídeo na proporção 4:5. O rodapé (curtidas, comentários) fica fora do recorte. */
+.reel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--g)*.8);align-items:stretch;--ig:.66}
+.reel .nums{grid-template-columns:minmax(0,1fr);height:100%}
+.vreel{position:relative;width:calc(330px*var(--ig));height:calc(466px*var(--ig));border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1.5px var(--y)}
+.vreel iframe{position:absolute;left:0;top:0;width:330px;height:640px;border:0;transform:scale(var(--ig));transform-origin:0 0}
+@media (min-height:960px){.reel{--ig:.74}}
+body.fit1 .reel{--ig:.57}
+body.fit2 .reel{--ig:.6}
+body.fit3 .reel{--ig:.54}
+body.fit4 .reel{--ig:.5}
 .vbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:8px 14px;border:1.5px solid var(--y);border-radius:12px;background:transparent;color:var(--y);font:600 18px/1.25 var(--ff);cursor:pointer;transition:background .2s,color .2s}
 .vbtn:hover{background:var(--y);color:#000}
 .vbtn i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#000}
@@ -396,9 +408,10 @@ var M = {
 /* Ordem do carrossel: Lídia primeiro, depois a ordem da LP (todos com o mesmo visual) */
 var MORDEM = ['lidia','paula','hugo','ana','lucas','daniel','caio','davih','maryane','adriana','roberta','guilherme','leo'];
 
-/* Vídeos públicos no YouTube: tocam sem som nos cases (vauto). ini = segundo em que o vídeo começa (pula a vinheta) */
+/* id = YouTube: toca sozinho e sem som no case (vauto); ini = segundo em que começa (pula a vinheta).
+   ig = código do Reel no Instagram: embed em pé, a pessoa toca no play (vreel) */
 var VIDEOS = {
-  flavio:{id:'d6O_gyGVPak', bt:'Assista: Flávio sobre times de alta performance', cap:'Flávio Augusto: como construir times de alta performance', fonte:'Canal O Conselho, de Flávio Augusto'},
+  flavio:{ig:'DZksQaWOSxq', cap:'Flávio Augusto e a origem da Conquer', fonte:'Reel de @conquer.sudoeste no Instagram'},
   lidia:{id:'gVxfNwJ3s2A', ini:30, bt:'Assista: Lídia conta a carreira dela', cap:'Lídia Abdalla: a carreira de uma presidente, de trainee a CEO', fonte:'Entrevista no Fórum Inovação Saúde'}
 };
 
@@ -587,6 +600,10 @@ function vauto(key){
   var v=VIDEOS[key];
   return '<div class="vauto"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&mute=1'+(v.ini?'&start='+v.ini:'')+'&loop=1&playlist='+v.id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(v.cap)+' ('+esc(v.fonte)+')" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
 }
+function vreel(key){
+  var v=VIDEOS[key];
+  return '<div class="vreel"><iframe src="https://www.instagram.com/reel/'+v.ig+'/embed/" title="'+esc(v.cap)+' ('+esc(v.fonte)+')" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+}
 function vbtn(key, cls){ return '<button type="button" class="vbtn'+(cls?' '+cls:'')+'" data-yt="'+key+'"><i>'+IC.play+'</i><span>'+esc(VIDEOS[key].bt)+'</span></button>'; }
 
 function ligarComuns(){
@@ -669,13 +686,17 @@ TELAS.flavio=function(){
       '<div><p class="quem">Flávio Augusto · Wiser Educação</p>'+
       '<h1>Começou com R$ 20 mil do cheque especial.</h1></div>'+
     '</div>'+
-    /* Vídeo já tocando, sem som e em loop; os controles do YouTube deixam a pessoa ligar o áudio */
-    vauto('flavio')+
-    '<div class="nums">'+
-      '<div><b>R$ 877 mi</b><span>venda da Wise Up, em 2013</span></div>'+
-      '<div><b>500 mil+</b><span>alunos no grupo dele</span></div>'+
-      '<div class="x2"><b>MLS</b><span>levou o Orlando City à elite dos EUA</span></div>'+
-      '<div class="x2"><b>100%</b><span>da Conquer comprada em 2024</span></div>'+
+    /* Reel em pé, com dois números ao lado e dois embaixo */
+    '<div class="reel">'+
+      vreel('flavio')+
+      '<div class="nums">'+
+        '<div><b>R$ 877 mi</b><span>venda da Wise Up, em 2013</span></div>'+
+        '<div><b>500 mil+</b><span>alunos no grupo dele</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="nums x2">'+
+      '<div><b>MLS</b><span>levou o Orlando City à elite dos EUA</span></div>'+
+      '<div><b>100%</b><span>da Conquer comprada em 2024</span></div>'+
     '</div>'+
     '<p class="lead x">A Conquer é a escola de negócios do grupo dele. <b>Por trás de cada aula, a visão de quem formou times do zero.</b></p>'+
     botao('Continuar')+

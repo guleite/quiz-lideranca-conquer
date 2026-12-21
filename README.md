@@ -12,6 +12,8 @@ Links:
   - Fonte mínima de 18 px em todo o quiz.
 - O funil é perguntas e cases, depois nome e WhatsApp, o resultado e por fim o WhatsApp do Alberto.
   - O WhatsApp abre com a mensagem pronta e o diagnóstico.
+- Vídeos: o case do Flávio usa um Reel do @conquer.sudoeste (embed do Instagram, a pessoa toca no play) e o da Lídia usa o YouTube, sem som.
+  - Para trocar, edite o bloco `VIDEOS` nos dois `index.html`. Se o Reel for apagado do Instagram, o vídeo sai do quiz.
 - Os leads dos dois quizzes vão para a planilha **Conquer | Quizes** (conta Operação Concept), na aba Leads, uma linha por pessoa (`webhookUrl` no bloco `CONFIG`; detalhes em `../integracao-sheets/README.md`).
   - O status passa de "1 · Deixou o contato" para "2 · Abriu o WhatsApp" quando a pessoa clica no WhatsApp.
   - A regra de lead qualificado é a mesma da LP.
